@@ -1776,6 +1776,431 @@ section{padding-top:58px;padding-bottom:58px}
 }
 </style>
 
+
+
+
+<style id="portfolio-orbit-and-reveal-shimmer-v1">
+/* =========================================================
+   SELECTED WORK: slow cinematic 3D orbit
+   This intentionally replaces only the project presentation.
+   ========================================================= */
+#projects .projectOrbitHead{margin-bottom:18px}
+.projectOrbitCue{
+  width:min(100%,1180px);
+  margin:0 auto 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  color:#66718b;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+.projectOrbitCue span{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+.projectOrbitCue span::before{
+  content:"";
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg,#78d8e7,#9b82ff);
+  box-shadow:0 0 0 7px rgba(120,216,231,.10),0 0 22px rgba(116,179,223,.28);
+  animation:orbitCueBreath 3.8s ease-in-out infinite;
+}
+.projectOrbitCue b{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(113,132,180,.16);
+  color:#34405f;
+  box-shadow:0 9px 22px rgba(52,60,91,.07);
+  font-size:11px;
+}
+.projectOrbitCue b::after{content:"↗";font-size:13px;color:#7a68c7}
+@keyframes orbitCueBreath{50%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(120,216,231,0),0 0 28px rgba(116,179,223,.36)}}
+
+.projectOrbitWorld{
+  --orbit-stage-h:720px;
+  position:relative;
+  width:min(1180px,100%);
+  height:var(--orbit-stage-h);
+  margin:0 auto;
+  border-radius:38px;
+  overflow:hidden;
+  perspective:1500px;
+  transform-style:preserve-3d;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(95,115,227,.13),transparent 20%),
+    radial-gradient(circle at 24% 20%,rgba(73,218,220,.10),transparent 28%),
+    radial-gradient(circle at 82% 72%,rgba(183,93,164,.12),transparent 30%),
+    linear-gradient(145deg,#07111d 0%,#0b1827 46%,#08111c 100%);
+  border:1px solid rgba(128,192,226,.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    0 30px 80px rgba(28,46,75,.19);
+  isolation:isolate;
+  touch-action:pan-y;
+}
+.projectOrbitWorld::before{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(139,202,233,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,202,233,.035) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(circle at 50% 48%,#000 0 42%,transparent 78%);
+  opacity:.7;
+}
+.projectOrbitWorld::after{
+  content:"";
+  position:absolute;inset:-20%;
+  pointer-events:none;
+  background:conic-gradient(from 20deg at 50% 50%,transparent 0 22%,rgba(104,187,236,.06) 28%,transparent 35% 62%,rgba(165,127,236,.05) 69%,transparent 76%);
+  animation:orbitAtmosphere 42s linear infinite;
+  opacity:.9;
+}
+@keyframes orbitAtmosphere{to{transform:rotate(360deg)}}
+
+.projectOrbitAtmosphere,
+.projectOrbitAtmosphere::before,
+.projectOrbitAtmosphere::after{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+.projectOrbitAtmosphere{
+  left:50%;top:50%;
+  width:530px;height:530px;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(126,196,230,.055);
+  box-shadow:
+    0 0 90px rgba(75,129,202,.07),
+    inset 0 0 90px rgba(99,74,173,.045);
+  opacity:.78;
+}
+.projectOrbitAtmosphere::before{
+  content:"";
+  inset:12%;
+  border:1px dashed rgba(120,190,225,.05);
+  transform:rotateX(72deg);
+}
+.projectOrbitAtmosphere::after{
+  content:"";
+  inset:26%;
+  background:radial-gradient(circle,rgba(92,145,224,.075),rgba(67,56,129,.026) 52%,transparent 72%);
+  filter:blur(5px);
+}
+.projectOrbitDust{position:absolute;inset:0;pointer-events:none;z-index:0}
+.projectOrbitDust i{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:rgba(205,236,255,.60);
+  box-shadow:0 0 12px rgba(118,198,235,.44);
+  animation:orbitDustFloat 9s ease-in-out infinite alternate;
+}
+.projectOrbitDust i:nth-child(1){left:8%;top:17%;animation-delay:-2s}.projectOrbitDust i:nth-child(2){left:18%;top:70%;animation-delay:-5s}
+.projectOrbitDust i:nth-child(3){left:31%;top:25%;animation-delay:-1s}.projectOrbitDust i:nth-child(4){left:43%;top:81%;animation-delay:-7s}
+.projectOrbitDust i:nth-child(5){left:57%;top:16%;animation-delay:-4s}.projectOrbitDust i:nth-child(6){left:68%;top:69%;animation-delay:-8s}
+.projectOrbitDust i:nth-child(7){left:82%;top:23%;animation-delay:-3s}.projectOrbitDust i:nth-child(8){left:91%;top:60%;animation-delay:-6s}
+.projectOrbitDust i:nth-child(9){left:74%;top:43%;animation-delay:-1.8s}.projectOrbitDust i:nth-child(10){left:24%;top:47%;animation-delay:-6.6s}
+@keyframes orbitDustFloat{to{transform:translate3d(9px,-15px,0) scale(1.25);opacity:.4}}
+
+.projectOrbitStage{
+  position:absolute;inset:0;
+  transform-style:preserve-3d;
+  z-index:2;
+}
+.orbitProject{
+  position:absolute;
+  left:50%;top:50%;
+  width:390px;
+  height:430px;
+  text-decoration:none;
+  color:inherit;
+  transform-style:preserve-3d;
+  will-change:transform,opacity,filter;
+  outline:none;
+}
+.orbitProjectFrame{
+  position:absolute;inset:0;
+  border-radius:27px;
+  overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.985),rgba(246,249,255,.965));
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.94),
+    0 28px 64px rgba(0,0,0,.30),
+    0 0 0 1px rgba(122,173,210,.11);
+  transition:box-shadow .45s ease,border-color .45s ease,filter .45s ease;
+  backface-visibility:hidden;
+}
+.orbitProjectFrame::before{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;z-index:9;
+  background:linear-gradient(115deg,transparent 0 42%,rgba(255,255,255,.36) 49%,transparent 56%);
+  transform:translateX(-115%);
+  opacity:.0;
+}
+.orbitProject:hover .orbitProjectFrame,
+.orbitProject:focus-visible .orbitProjectFrame{
+  border-color:rgba(129,210,238,.58);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,1),
+    0 36px 78px rgba(0,0,0,.39),
+    0 0 34px rgba(88,179,227,.16),
+    0 0 0 1px rgba(121,190,226,.18);
+}
+.orbitProject:hover .orbitProjectFrame::before,
+.orbitProject:focus-visible .orbitProjectFrame::before{
+  opacity:1;
+  animation:orbitCardShine 1.15s ease;
+}
+@keyframes orbitCardShine{from{transform:translateX(-115%)}to{transform:translateX(115%)}}
+
+.orbitPreviewBar{
+  height:34px;
+  padding:0 10px;
+  background:linear-gradient(180deg,#fff,#eef2f8);
+}
+.orbitPreviewBar .previewAddress{
+  font-size:9.5px;
+  padding:4px 8px;
+}
+.orbitPreviewWindow{
+  position:relative;
+  height:210px;
+  overflow:hidden;
+  background:#fff;
+  border-bottom:1px solid rgba(81,103,144,.10);
+}
+.orbitPreviewWindow iframe{
+  position:absolute;inset:0;
+  width:166.6667%;height:166.6667%;
+  border:0;
+  transform:scale(.60);
+  transform-origin:top left;
+  pointer-events:none;
+  background:#fff;
+}
+.orbitPreviewShade{
+  position:absolute;inset:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:12px;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 62%,rgba(12,22,38,.36));
+}
+.orbitPreviewShade span{
+  padding:7px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#33415e;
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 7px 18px rgba(16,27,48,.12);
+  font-size:10px;
+  font-weight:900;
+}
+.orbitProjectCopy{padding:15px 17px 17px}
+.orbitProjectEyebrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:7px;
+  font-size:9px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#78839a;
+}
+.orbitProjectEyebrow i{
+  width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,#66d5df,#8a74e8);
+  box-shadow:0 0 0 5px rgba(101,188,220,.09);
+}
+.orbitProject h3{
+  margin:0 0 7px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  line-height:.96;
+  letter-spacing:-.03em;
+  color:#24304d;
+}
+.orbitProject p{
+  margin:0;
+  color:#6d7890;
+  font-size:11.5px;
+  line-height:1.48;
+  min-height:50px;
+}
+.orbitProjectTags{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:11px;
+}
+.orbitProjectTags span{
+  padding:6px 8px;border-radius:999px;
+  background:linear-gradient(135deg,#fff7fb,#eff6ff);
+  border:1px solid rgba(158,143,221,.18);
+  color:#56627f;
+  font-size:8.8px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.orbitProjectOpen{
+  position:absolute;right:14px;top:47px;z-index:5;
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(19,31,52,.84);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  font-size:14px;
+  box-shadow:0 9px 20px rgba(0,0,0,.20);
+  backdrop-filter:blur(8px);
+  transition:transform .25s ease,background .25s ease;
+}
+.orbitProject:hover .orbitProjectOpen,
+.orbitProject:focus-visible .orbitProjectOpen{
+  transform:translate(2px,-2px);
+  background:linear-gradient(135deg,#396d8b,#735ec5);
+}
+.orbitProject.isFront .orbitProjectFrame{
+  box-shadow:
+    inset 0 1px rgba(255,255,255,1),
+    0 40px 88px rgba(0,0,0,.42),
+    0 0 44px rgba(90,172,226,.15),
+    0 0 0 1px rgba(121,190,226,.18);
+}
+.orbitProject.isFront .orbitProjectOpen{
+  background:linear-gradient(135deg,#2f6d86,#6f5bc1);
+}
+
+@media(max-width:900px){
+  .projectOrbitWorld{--orbit-stage-h:650px;border-radius:30px}
+  .orbitProject{width:330px;height:405px}
+  .orbitPreviewWindow{height:190px}
+  .orbitProject h3{font-size:26px}
+  .projectOrbitCue{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:620px){
+  .projectOrbitWorld{--orbit-stage-h:590px}
+  .orbitProject{width:278px;height:390px}
+  .orbitPreviewWindow{height:170px}
+  .orbitProjectCopy{padding:13px 14px}
+  .orbitProject h3{font-size:24px}
+  .orbitProject p{font-size:10.5px}
+  .projectOrbitAtmosphere{width:390px;height:390px}
+}
+
+/* =========================================================
+   Guided-design REVEAL controls: subtle premium shimmer
+   (content and interaction logic are unchanged).
+   ========================================================= */
+.diagnosticButton{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-color:rgba(66,139,156,.30)!important;
+  background:
+    radial-gradient(circle at 22% 0%,rgba(255,255,255,.98),transparent 34%),
+    linear-gradient(135deg,#ffffff 0%,#f4fbfc 55%,#eaf6f8 100%)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.98),
+    0 8px 22px rgba(42,80,96,.08),
+    0 0 0 3px rgba(86,160,174,.055)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.diagnosticButton::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-90%;
+  left:-42%;
+  width:30%;
+  height:280%;
+  transform:rotate(19deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),rgba(173,235,242,.42),rgba(255,255,255,.92),transparent);
+  filter:blur(.2px);
+  animation:diagnosticShimmer 3.1s cubic-bezier(.2,.68,.2,1) infinite;
+}
+.diagnosticButton::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:999px;
+  pointer-events:none;
+  box-shadow:inset 0 0 18px rgba(112,206,219,.08);
+}
+.diagnosticButton:hover,
+.diagnosticButton:focus-visible{
+  transform:translateY(-2px);
+  border-color:rgba(66,139,156,.50)!important;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,1),
+    0 13px 29px rgba(42,80,96,.12),
+    0 0 24px rgba(88,184,200,.13)!important;
+}
+.diagnosticButton span{
+  box-shadow:0 0 0 5px rgba(49,118,136,.08),0 6px 14px rgba(23,63,81,.14);
+}
+@keyframes diagnosticShimmer{
+  0%,52%{left:-42%;opacity:0}
+  60%{opacity:.9}
+  78%{left:118%;opacity:.92}
+  84%,100%{left:118%;opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .projectOrbitWorld::after,.projectOrbitDust i,.projectOrbitCue span::before,.diagnosticButton::before{animation:none!important}
+}
+</style>
+
+
+<style id="portfolio-orbit-polish-v2">
+/* Targeted refinement only: orbit navigation + reveal affordance. */
+.projectOrbitWorld{cursor:default}
+.orbitProject{transition:none}
+.orbitProjectFrame{transition:box-shadow .55s ease,border-color .55s ease,filter .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.orbitProject.isHovered .orbitProjectFrame,
+.orbitProject:focus-visible .orbitProjectFrame{transform:translateY(-3px) scale(1.012);border-color:rgba(142,224,244,.70);box-shadow:inset 0 1px rgba(255,255,255,1),0 42px 92px rgba(0,0,0,.45),0 0 42px rgba(90,187,230,.22),0 0 0 1px rgba(139,210,235,.24)}
+.orbitProject.isFront .orbitProjectFrame{border-color:rgba(147,210,236,.42)}
+.orbitControls{
+  position:absolute;left:50%;bottom:20px;z-index:2200;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:999px;
+  background:rgba(6,13,23,.68);border:1px solid rgba(165,214,239,.18);
+  box-shadow:0 16px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+.orbitArrow{
+  appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(176,224,245,.28);
+  display:grid;place-items:center;cursor:pointer;color:#eff9ff;background:linear-gradient(145deg,rgba(31,55,76,.94),rgba(17,28,45,.96));
+  box-shadow:0 10px 25px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.12),0 0 18px rgba(96,185,226,.08);
+  font:700 20px/1 Inter,system-ui,sans-serif;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease
+}
+.orbitArrow:hover,.orbitArrow:focus-visible{transform:translateY(-2px) scale(1.04);border-color:rgba(167,231,250,.62);box-shadow:0 14px 30px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18),0 0 24px rgba(101,199,236,.20);outline:none}
+.orbitStatus{min-width:170px;text-align:center;color:#aebfd0;line-height:1.2}
+.orbitStatus b{display:block;color:#f4fbff;font-size:12px;letter-spacing:.10em}
+.orbitStatus span{display:block;margin-top:3px;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+
+/* Keep the dark reveal gate, but make the actual action unmistakable. */
+.stepGate small,#stepGate1 small{
+  color:#ffffff!important;
+  border:1px solid rgba(186,239,235,.58)!important;
+  background:linear-gradient(110deg,#0b1419 0%,#14262c 34%,#24434a 46%,#d6f7ef 50%,#24434a 54%,#14262c 66%,#0b1419 100%)!important;
+  background-size:320% 100%!important;
+  animation:revealPillSweep 3.6s cubic-bezier(.4,0,.2,1) infinite!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.34),0 0 0 1px rgba(123,219,210,.12),0 0 22px rgba(111,220,207,.32),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.55),0 0 10px rgba(221,255,249,.32)!important;
+}
+.stepGate:hover small,#stepGate1:hover small{
+  color:#fff!important;border-color:rgba(211,255,249,.82)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 0 1px rgba(135,230,221,.20),0 0 34px rgba(114,226,214,.48),inset 0 1px 0 rgba(255,255,255,.32)!important;
+  transform:translateY(-2px) scale(1.025)!important;
+}
+.stepGate[aria-expanded="true"] small,#stepGate1[aria-expanded="true"] small{animation:none!important;background:linear-gradient(135deg,#203b36,#162a27)!important;border-color:rgba(150,207,190,.42)!important;color:#e7f4ee!important;box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 15px rgba(106,180,157,.12)!important}
+@keyframes revealPillSweep{0%,28%{background-position:100% 0}58%,100%{background-position:-100% 0}}
+@media(max-width:620px){.orbitControls{bottom:14px}.orbitStatus{min-width:130px}.orbitStatus span{display:none}.orbitArrow{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.stepGate small,#stepGate1 small{animation:none!important;background:linear-gradient(135deg,#122229,#1d383e)!important}}
+</style>
+
 </head>
 <body>
 <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
@@ -1822,69 +2247,112 @@ section{padding-top:58px;padding-bottom:58px}
 
 <!-- WORK FIRST -->
 <section id="projects" class="wrap reveal">
-  <div class="sectionHead">
+  <div class="sectionHead projectOrbitHead">
     <h2>Different subjects. One problem-solving process.</h2>
     <p>The subject changes. The work stays consistent: find the learning problem, expose the structure, build meaningful practice, and use learner evidence to improve the next decision.</p>
   </div>
-  <div class="timeline">
-    <article class="projectCard">
-      <h3>Billing Detective Lab</h3>
-      <p>A case-based learning world in which students investigate documentation, extract evidence, complete a claim pathway, and understand why a claim is paid, rejected, or denied.</p>
-      <a class="sitePreviewLink" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/activity043026/" aria-label="Open Billing Detective Lab">
-        <div class="sitePreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">hlhomaee-del.github.io/activity043026</span></div>
-        <div class="sitePreviewWindow">
-          <iframe title="Billing Detective Lab front page preview" loading="lazy" src="https://hlhomaee-del.github.io/activity043026/"></iframe>
-          <div class="previewShade"><span class="previewLabel">Preview the opening page</span></div>
-        </div>
-      </a>
-      <div class="cardFoot"><span class="chip">evidence extraction</span><span class="chip">claim reasoning</span><span class="chip">feedback logic</span></div>
-      <div class="cardBtns"><a class="miniBtn dark" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/activity043026/">Open live demo</a></div>
-    </article>
 
-    <article class="projectCard">
-      <h3>Python Functions Review</h3>
-      <p>A playful programming review experience using challenge, progression, immediate feedback, and learner momentum to support practice and confidence.</p>
-      <a class="sitePreviewLink" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/pythonfunctionsreview/" aria-label="Open Python Functions Review">
-        <div class="sitePreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">hlhomaee-del.github.io/pythonfunctionsreview</span></div>
-        <div class="sitePreviewWindow">
-          <iframe title="Python Functions Review front page preview" loading="lazy" src="https://hlhomaee-del.github.io/pythonfunctionsreview/"></iframe>
-          <div class="previewShade"><span class="previewLabel">Preview the opening page</span></div>
-        </div>
-      </a>
-      <div class="cardFoot"><span class="chip">gamification</span><span class="chip">feedback</span><span class="chip">practice loop</span></div>
-      <div class="cardBtns"><a class="miniBtn dark" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/pythonfunctionsreview/">Open live demo</a></div>
-    </article>
+  <div class="projectOrbitCue" aria-hidden="true">
+    <span>Hover to pause and explore. Use the arrows to move gently around the orbit.</span>
+    <b>Click to view the work</b>
+  </div>
 
-    <article class="projectCard">
-      <h3>CBCS Interactive Platform</h3>
-      <p>A medical billing and coding platform that combines content review, timed practice, visual explanation, performance reporting, and reflective learning.</p>
-      <a class="sitePreviewLink" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/cbcsbatch01/" aria-label="Open CBCS Interactive Platform">
-        <div class="sitePreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">hlhomaee-del.github.io/cbcsbatch01</span></div>
-        <div class="sitePreviewWindow">
-          <iframe title="CBCS Interactive Platform front page preview" loading="lazy" src="https://hlhomaee-del.github.io/cbcsbatch01/"></iframe>
-          <div class="previewShade"><span class="previewLabel">Preview the opening page</span></div>
-        </div>
-      </a>
-      <div class="cardFoot"><span class="chip">analytics</span><span class="chip">certification prep</span><span class="chip">multimodal design</span></div>
-      <div class="cardBtns"><a class="miniBtn dark" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/cbcsbatch01/">Open live demo</a></div>
-    </article>
+  <div class="projectOrbitWorld" id="projectOrbitWorld" aria-label="Five selected learning-design projects drifting slowly through a three-dimensional portfolio orbit. Hover to pause and use the arrow controls to move gently between projects.">
+    <div class="projectOrbitAtmosphere" aria-hidden="true"></div>
+    <div class="projectOrbitDust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <article class="projectCard">
-      <h3>Self-Help Case Organization Prototype</h3>
-      <p>An educational organizational tool for self-represented individuals to structure timelines, schedules, vocabulary, and preparation materials. Case study in progress.</p>
-      <div class="sitePreviewLink" aria-label="Self-Help Case Organization Prototype coming soon">
-        <div class="sitePreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">case organization prototype — in development</span></div>
-        <div class="comingPreview">
-          <div class="comingPreviewInner">
-            <div class="tinyKicker">Portfolio case study in progress</div>
-            <h4>Organize the information. See the timeline. Prepare with more clarity.</h4>
-            <p>The opening-page preview will be added when the case study is ready.</p>
+    <div class="projectOrbitStage" id="projectOrbitStage">
+      <a class="orbitProject" data-orbit-project="0" target="_blank" rel="noopener" href="https://tokougawa.github.io/billing-insurance/" aria-label="Open CCMA Billing, Coding and Insurance Mastery">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">CCMA Billing, Coding &amp; Insurance Mastery</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="CCMA Billing, Coding and Insurance Mastery embedded preview" loading="lazy" src="https://tokougawa.github.io/billing-insurance/"></iframe>
+            <div class="orbitPreviewShade"><span>Live preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>01 · Revenue-cycle learning</span><i></i></div>
+            <h3>Billing, Coding &amp; Insurance Mastery</h3>
+            <p>An interactive learning system that turns billing, coding, insurance, and revenue-cycle concepts into guided decisions and applied practice.</p>
+            <div class="orbitProjectTags"><span>billing &amp; insurance</span><span>applied reasoning</span><span>interactive practice</span></div>
           </div>
         </div>
-      </div>
-      <div class="cardFoot"><span class="chip">information architecture</span><span class="chip">plain language</span><span class="chip">organizational workflow</span></div>
-      <div class="cardBtns"><a class="miniBtn" href="mailto:hilaryhomaii@gmail.com?subject=Portfolio%20sample%20request">Request more samples</a></div>
-    </article>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="1" target="_blank" rel="noopener" href="https://tokougawa.github.io/storyline-impression/" aria-label="Open The First 90 Seconds learning experience">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">The First 90 Seconds</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="The First 90 Seconds embedded preview" loading="lazy" src="https://tokougawa.github.io/storyline-impression/"></iframe>
+            <div class="orbitPreviewShade"><span>Interactive preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>02 · Professional communication</span><i></i></div>
+            <h3>The First 90 Seconds</h3>
+            <p>A polished interactive experience on first impressions, listening, relevance, and professional communication, with feedback and assessment.</p>
+            <div class="orbitProjectTags"><span>microlearning</span><span>interaction design</span><span>assessment</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="2" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/activity043026/" aria-label="Open Billing Detective Lab">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Billing Detective Lab</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="Billing Detective Lab embedded preview" loading="lazy" src="https://hlhomaee-del.github.io/activity043026/"></iframe>
+            <div class="orbitPreviewShade"><span>Live preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>03 · Case-based learning</span><i></i></div>
+            <h3>Billing Detective Lab</h3>
+            <p>Students investigate documentation, extract evidence, complete a claim pathway, and reason through paid, rejected, and denied outcomes.</p>
+            <div class="orbitProjectTags"><span>evidence extraction</span><span>claim reasoning</span><span>feedback logic</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="3" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/pythonfunctionsreview/" aria-label="Open Python Functions Review">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Python Functions Review</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="Python Functions Review embedded preview" loading="lazy" src="https://hlhomaee-del.github.io/pythonfunctionsreview/"></iframe>
+            <div class="orbitPreviewShade"><span>Live preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>04 · Programming practice</span><i></i></div>
+            <h3>Python Functions Review</h3>
+            <p>A playful review experience using challenge, progression, immediate feedback, and learner momentum to strengthen practice and confidence.</p>
+            <div class="orbitProjectTags"><span>gamification</span><span>feedback</span><span>practice loop</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="4" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/cbcsbatch01/" aria-label="Open CBCS Interactive Platform">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">CBCS Interactive Platform</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="CBCS Interactive Platform embedded preview" loading="lazy" src="https://hlhomaee-del.github.io/cbcsbatch01/"></iframe>
+            <div class="orbitPreviewShade"><span>Live preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>05 · Certification learning</span><i></i></div>
+            <h3>CBCS Interactive Platform</h3>
+            <p>A medical billing and coding platform combining content review, timed practice, visual explanation, performance reporting, and reflection.</p>
+            <div class="orbitProjectTags"><span>analytics</span><span>certification prep</span><span>multimodal design</span></div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="orbitControls" aria-label="Portfolio orbit controls">
+      <button class="orbitArrow orbitArrowPrev" id="orbitPrev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span></button>
+      <div class="orbitStatus" aria-live="polite"><b id="orbitStatusNow">1 / 5</b><span>Hover to pause · arrows to explore</span></div>
+      <button class="orbitArrow orbitArrowNext" id="orbitNext" type="button" aria-label="Next project"><span aria-hidden="true">→</span></button>
+    </div>
   </div>
 </section>
 
@@ -3256,7 +3724,7 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
       label.appendChild(p);
     }
   };
-  setGateLabel(target.classList.contains('open')?'Revealed':'Click to reveal');
+  setGateLabel(target.classList.contains('open')?'Revealed':'Reveal it');
   gate.addEventListener('click',()=>{
     if(gate.dataset.animating==='true')return;
     const willOpen=!target.classList.contains('open');
@@ -3264,7 +3732,7 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
       target.classList.remove('open');
       target.setAttribute('aria-hidden','true');
       gate.setAttribute('aria-expanded','false');
-      setGateLabel('Click to reveal');
+      setGateLabel('Reveal it');
       return;
     }
     const finishOpen=()=>{
@@ -3513,6 +3981,165 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
   }
   window.addEventListener('resize',syncHeight);
   requestAnimationFrame(()=>{syncHeight();updateControls();afterPageChange();});
+})();
+</script>
+
+
+
+
+<script id="portfolio-orbit-script">
+(()=>{
+  const world=document.getElementById('projectOrbitWorld');
+  if(!world || world.dataset.orbitReady==='true') return;
+  world.dataset.orbitReady='true';
+
+  const cards=[...world.querySelectorAll('.orbitProject')];
+  const prev=document.getElementById('orbitPrev');
+  const next=document.getElementById('orbitNext');
+  const status=document.getElementById('orbitStatusNow');
+  if(!cards.length) return;
+
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=Math.PI*2/cards.length;
+  const revolutionMs=240000; // one full ambient revolution every 4 minutes
+  const ambientSpeed=(Math.PI*2)/revolutionMs;
+  const arrowEaseMs=1650;    // deliberate, mellow arrow navigation
+
+  let rotation=0;            // Billing begins directly in front.
+  let targetRotation=null;
+  let lastTime=performance.now();
+  let raf=0;
+  let visible=true;
+  let hoveredIndex=-1;
+  let pauseUntil=performance.now()+3000;
+  let frontIndex=0;
+
+  const radiusForWidth=()=>{
+    const w=world.clientWidth;
+    if(w<620) return {x:225,z:275,y:29};
+    if(w<900) return {x:298,z:315,y:38};
+    return {x:420,z:360,y:50};
+  };
+
+  const wrapPi=a=>{
+    while(a>Math.PI)a-=Math.PI*2;
+    while(a<-Math.PI)a+=Math.PI*2;
+    return a;
+  };
+
+  const nearestTargetForIndex=i=>{
+    const raw=-i*step;
+    const turns=Math.round((rotation-raw)/(Math.PI*2));
+    return raw+turns*Math.PI*2;
+  };
+
+  const moveToIndex=i=>{
+    if(i<0||i>=cards.length)return;
+    targetRotation=nearestTargetForIndex(i);
+    pauseUntil=performance.now()+5200;
+  };
+
+  const paint=()=>{
+    const r=radiusForWidth();
+    let candidate=0,candidateZ=-Infinity;
+
+    cards.forEach((card,i)=>{
+      const a=rotation+i*step;
+      const x=Math.sin(a)*r.x;
+      const z=Math.cos(a)*r.z;
+      const y=Math.sin(a)*r.y;
+      const depth=(z+r.z)/(2*r.z);
+      const scale=.58+depth*.49;
+      const opacity=.40+depth*.60;
+      const blur=Math.max(0,(1-depth)*1.15);
+      const rotateY=-Math.sin(a)*8;
+
+      if(z>candidateZ){candidateZ=z;candidate=i}
+      card.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.opacity=opacity.toFixed(3);
+      card.style.filter=blur>.12?`blur(${blur.toFixed(2)}px) saturate(${(.86+depth*.14).toFixed(2)})`:'none';
+      card.style.zIndex=String(i===hoveredIndex ? 2400 : 1000+Math.round(z));
+      card.classList.toggle('isHovered',i===hoveredIndex);
+      card.setAttribute('aria-current','false');
+    });
+
+    frontIndex=candidate;
+    cards.forEach((card,i)=>{
+      const front=i===frontIndex;
+      card.classList.toggle('isFront',front);
+      if(front)card.setAttribute('aria-current','true');
+    });
+    if(status)status.textContent=`${frontIndex+1} / ${cards.length}`;
+  };
+
+  if(reduce){paint();return;}
+
+  const tick=now=>{
+    const dt=Math.min(50,now-lastTime);
+    lastTime=now;
+
+    if(targetRotation!==null){
+      const delta=wrapPi(targetRotation-rotation);
+      const ease=1-Math.exp(-dt/arrowEaseMs);
+      rotation+=delta*ease;
+      if(Math.abs(delta)<.0015){
+        rotation=targetRotation;
+        targetRotation=null;
+        pauseUntil=now+5200;
+      }
+    }else if(hoveredIndex<0 && now>pauseUntil){
+      rotation+=ambientSpeed*dt;
+    }
+
+    paint();
+    if(visible)raf=requestAnimationFrame(tick);else raf=0;
+  };
+
+  cards.forEach((card,i)=>{
+    card.addEventListener('pointerenter',()=>{
+      hoveredIndex=i;
+      // Hover pauses the world; it never snaps or repositions the orbit.
+      targetRotation=null;
+      pauseUntil=Infinity;
+    });
+    card.addEventListener('pointerleave',()=>{
+      hoveredIndex=-1;
+      pauseUntil=performance.now()+2600;
+    });
+    card.addEventListener('focus',()=>{
+      hoveredIndex=i;
+      targetRotation=null;
+      pauseUntil=Infinity;
+    });
+    card.addEventListener('blur',()=>{
+      hoveredIndex=-1;
+      pauseUntil=performance.now()+2600;
+    });
+  });
+
+  prev?.addEventListener('click',()=>{
+    hoveredIndex=-1;
+    moveToIndex((frontIndex-1+cards.length)%cards.length);
+  });
+  next?.addEventListener('click',()=>{
+    hoveredIndex=-1;
+    moveToIndex((frontIndex+1)%cards.length);
+  });
+
+  world.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();prev?.click()}
+    if(e.key==='ArrowRight'){e.preventDefault();next?.click()}
+  });
+
+  const io=new IntersectionObserver(entries=>{
+    visible=!!entries[0]?.isIntersecting;
+    if(visible && !raf){lastTime=performance.now();raf=requestAnimationFrame(tick)}
+    if(!visible && raf){cancelAnimationFrame(raf);raf=0}
+  },{threshold:.06});
+  io.observe(world);
+  window.addEventListener('resize',paint);
+  paint();
+  raf=requestAnimationFrame(tick);
 })();
 </script>
 
