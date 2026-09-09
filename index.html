@@ -2596,6 +2596,108 @@ section{padding-top:58px;padding-bottom:58px}
 }
 </style>
 
+
+<style id="front-cleanup-case-study-v1">
+/* Professional front-page cleanup: compact introduction + selected-work case studies. */
+.hero{grid-template-columns:1.28fr .72fr;gap:38px;min-height:auto;padding:42px 0 34px;align-items:center}
+.heroCopyClean{max-width:760px}
+.heroCopyClean .heroProfessionalSummary{margin:0;font-family:"Cormorant Garamond",serif;font-size:clamp(20px,1.65vw,23px);line-height:1.48;font-weight:600;letter-spacing:-.012em;color:#33405a;max-width:735px}
+.heroActions{margin-top:20px;gap:10px}.heroActions .btn{padding:11px 16px;font-size:13px}
+.heroMeta,.kicker,.heroHello{display:none!important}
+.profileCard{max-width:338px;justify-self:end;border-radius:28px}
+.profileInner{border-radius:20px}.portrait{border-radius:17px}
+.profileInfo{padding:11px 4px 3px;grid-template-columns:1fr auto}
+.profileInfo b{font-size:15px}.profileInfo small{font-size:11px;line-height:1.35}.emailPill{padding:8px 10px;font-size:11px}
+
+/* Selected work: compact navigation, concise case-study reasoning, smaller orbit. */
+#projects{padding-top:46px;padding-bottom:66px}
+.projectCleanHead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:16px}
+.projectCleanHead h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3vw,36px);line-height:1;letter-spacing:-.025em;color:#28334e}
+.projectCleanHead p{margin:0 0 2px;color:#7c8598;font-size:12.5px}
+.projectShowcaseGrid{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(0,1.66fr);gap:20px;align-items:stretch}
+.projectThinkingRail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.projectCaseNav{display:grid;gap:6px}
+.projectCaseNavBtn{appearance:none;width:100%;display:grid;grid-template-columns:32px 1fr;align-items:center;gap:9px;text-align:left;padding:9px 11px;border-radius:14px;border:1px solid rgba(72,88,126,.11);background:rgba(255,255,255,.68);color:#4f5a75;cursor:pointer;font:inherit;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.projectCaseNavBtn span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#f2f5fb;color:#7a849b;font-size:9px;font-weight:900;letter-spacing:.08em}
+.projectCaseNavBtn b{font-size:11.6px;line-height:1.2}
+.projectCaseNavBtn:hover,.projectCaseNavBtn:focus-visible{transform:translateX(3px);border-color:rgba(101,132,187,.30);outline:3px solid rgba(86,148,180,.15);outline-offset:1px;box-shadow:0 10px 24px rgba(52,60,91,.08)}
+.projectCaseNavBtn.active{background:linear-gradient(135deg,#273653,#365d70);color:#fff;border-color:transparent;box-shadow:0 14px 28px rgba(42,59,87,.17)}
+.projectCaseNavBtn.active span{background:rgba(255,255,255,.14);color:#e5fbff}
+.projectCaseCard{position:relative;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(150deg,#fff,#f8f9fc 58%,#f1f7f8);border:1px solid rgba(82,103,145,.12);box-shadow:0 16px 38px rgba(52,60,91,.09);min-height:344px}
+.projectCaseCard::before{content:"";position:absolute;right:-58px;top:-70px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(111,194,208,.15),transparent 68%);pointer-events:none}
+.projectCaseKicker{display:block;margin-bottom:5px;font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#69838b}
+.projectCaseCard h3{margin:0 0 12px;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.03;letter-spacing:-.02em;color:#26334f}
+.projectCasePoint{padding:9px 0;border-top:1px solid rgba(75,91,126,.09)}
+.projectCasePoint b{display:block;margin-bottom:3px;font-size:9px;text-transform:uppercase;letter-spacing:.105em;color:#7b8498}
+.projectCasePoint p{margin:0;color:#59657d;font-size:11.8px;line-height:1.5}
+.projectCaseOpen{display:inline-flex;align-items:center;gap:7px;margin-top:9px;text-decoration:none;font-size:11.5px;font-weight:900;color:#285c6d}
+.projectCaseOpen span{transition:transform .2s ease}.projectCaseOpen:hover span{transform:translate(2px,-2px)}
+.projectOrbitColumn{min-width:0}
+.projectOrbitCue{width:100%;margin:0 0 8px;font-size:10.5px;padding:0 4px}
+.projectOrbitCue b{padding:5px 9px;font-size:9px;box-shadow:none}
+.projectOrbitWorld{--orbit-stage-h:570px;width:100%;border-radius:28px}
+.orbitProject{width:292px;height:352px}
+.orbitPreviewWindow{height:158px}
+.orbitProjectCopy{padding:12px 13px 13px}
+.orbitProject h3{font-size:23px}
+.orbitProject p{font-size:9.9px;line-height:1.4;min-height:40px}
+.orbitProjectTags{margin-top:7px}.orbitProjectTags span{font-size:7.4px;padding:4px 7px}
+.orbitProjectOpen{right:11px;top:42px;width:29px;height:29px}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:24px}.profileCard{justify-self:start;max-width:320px}
+  .projectShowcaseGrid{grid-template-columns:1fr}.projectThinkingRail{display:grid;grid-template-columns:.82fr 1.18fr;gap:12px}.projectOrbitWorld{--orbit-stage-h:590px}
+}
+@media(max-width:680px){
+  .hero{padding-top:30px}.heroCopyClean .heroProfessionalSummary{font-size:20px}
+  .projectCleanHead{display:block}.projectCleanHead p{margin-top:6px}
+  .projectThinkingRail{display:block}.projectCaseNav{grid-template-columns:1fr 1fr;margin-bottom:11px}.projectCaseNavBtn{grid-template-columns:27px 1fr;padding:8px}.projectCaseNavBtn span{width:25px;height:25px}
+  .projectCaseCard{min-height:0}.projectOrbitWorld{--orbit-stage-h:535px}.orbitProject{width:268px;height:338px}.orbitPreviewWindow{height:151px}
+}
+</style>
+
+<style id="selected-work-pastel-refinement-v3">
+/* Selected Work: quiet pastel navigation, vivid active state, strong case-study hierarchy. */
+.projectCaseNavBtn{
+  --pale1:#f8fafc;--pale2:#fff;--active1:#eef3f8;--active2:#fff;--accent:#53647d;
+  background:linear-gradient(135deg,var(--pale1),var(--pale2))!important;
+  border-color:color-mix(in srgb,var(--accent) 18%,transparent)!important;
+  color:#3e4962!important;
+  box-shadow:0 5px 14px rgba(52,60,91,.045)!important;
+}
+.projectCaseNavBtn:nth-child(1){--pale1:#fff2f7;--pale2:#fff9fb;--active1:#ffc7dc;--active2:#ffe4ee;--accent:#a93463}
+.projectCaseNavBtn:nth-child(2){--pale1:#eef8ff;--pale2:#f8fcff;--active1:#bfe6ff;--active2:#dff3ff;--accent:#2f719a}
+.projectCaseNavBtn:nth-child(3){--pale1:#f4f0ff;--pale2:#fbf9ff;--active1:#d6c8ff;--active2:#eee8ff;--accent:#6652a6}
+.projectCaseNavBtn:nth-child(4){--pale1:#eefbf4;--pale2:#f8fdf9;--active1:#bfeccc;--active2:#e1f7e8;--accent:#31784c}
+.projectCaseNavBtn:nth-child(5){--pale1:#fff9e8;--pale2:#fffdf6;--active1:#ffe59b;--active2:#fff2c5;--accent:#886514}
+.projectCaseNavBtn:nth-child(6){--pale1:#fff2ec;--pale2:#fff9f6;--active1:#ffcdb9;--active2:#ffe6dc;--accent:#9a5137}
+.projectCaseNavBtn span{background:rgba(255,255,255,.78)!important;color:var(--accent)!important;border:1px solid rgba(255,255,255,.9)}
+.projectCaseNavBtn:hover,.projectCaseNavBtn:focus-visible{
+  transform:translateX(4px) translateY(-1px)!important;
+  border-color:var(--accent)!important;
+  box-shadow:0 12px 25px rgba(52,60,91,.09)!important;
+  filter:saturate(1.05);
+}
+.projectCaseNavBtn.active{
+  background:linear-gradient(135deg,var(--active1),var(--active2))!important;
+  color:#263149!important;
+  border-color:var(--accent)!important;
+  box-shadow:0 14px 28px rgba(52,60,91,.11),0 0 0 3px rgba(255,255,255,.8),0 0 24px color-mix(in srgb,var(--accent) 18%,transparent)!important;
+  transform:translateX(5px)!important;
+}
+.projectCaseNavBtn.active span{background:var(--accent)!important;color:#fff!important;box-shadow:0 5px 12px rgba(52,60,91,.14)}
+.projectCaseCard{min-height:352px}
+.projectCasePoint b{font-size:9.5px;letter-spacing:.095em;color:#53647d}
+.projectCasePoint:first-of-type b{color:#9a3f67}
+.projectCasePoint:nth-of-type(2) b{color:#3f6c87}
+.projectCasePoint:nth-of-type(3) b{color:#4f745a}
+.projectCasePoint p{font-size:12px;line-height:1.52;color:#505d75}
+.projectCaseKicker{color:#6d778e}
+.projectCaseCard h3{font-size:27px}
+.projectPartBadge{display:inline-flex;align-items:center;margin:0 0 8px;padding:4px 8px;border-radius:999px;background:#eef8f2;border:1px solid rgba(62,124,82,.16);color:#3c7550;font-size:8.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:680px){.projectCaseNavBtn.active{transform:none!important}.projectCaseNavBtn:hover,.projectCaseNavBtn:focus-visible{transform:none!important}}
+</style>
+
 </head>
 <body>
 <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
@@ -2614,19 +2716,11 @@ section{padding-top:58px;padding-bottom:58px}
 </nav>
 
 <header id="hero" class="wrap hero reveal show">
-  <div>
-    <div class="kicker">Healthcare &amp; workforce learning • curriculum development • assessment • interactive build</div>
-    <h1>I design learning experiences that <span class="accent">think with the student.</span></h1>
-    <p class="lead">I work on the point where a difficult topic stops making sense. I trace the confusion, find the structure underneath it, and build an experience that helps the learner use the idea with confidence.</p>
-    <p class="sub">Ten years designing adult and workforce learning across nursing and health sciences, medical billing and revenue cycle, EHR workflows, mathematics, and career readiness. When no digital platform existed for a course, I built one — designing the interactions, coding them, and revising them on what learner performance actually showed.</p>
+  <div class="heroCopyClean">
+    <p class="heroProfessionalSummary">Instructional designer and educator focused on turning complex, easily forgotten content into learning experiences people can understand, practice, and use. I begin by finding where learners lose the thread, then redesign the path with clear structure, purposeful interaction, feedback, and technology that supports the thinking.</p>
     <div class="heroActions">
-      <a class="btn primary" href="#projects">See selected work</a>
-      <a class="btn secondary" href="mailto:hilaryhomaii@gmail.com">hilaryhomaii@gmail.com</a>
-    </div>
-    <div class="heroMeta">
-      <div class="metaCard"><b>10+ years</b><span>adult, workforce, and health sciences curriculum</span></div>
-      <div class="metaCard"><b>Clinical + revenue cycle</b><span>EHR workflows, billing, insurance, patient safety content</span></div>
-      <div class="metaCard"><b>Built from scratch</b><span>interactive platforms designed, coded, and iterated</span></div>
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn secondary" href="mailto:hilaryhomaii@gmail.com">Contact me</a>
     </div>
   </div>
   <aside class="profileCard">
@@ -2639,7 +2733,7 @@ section{padding-top:58px;padding-bottom:58px}
         </div>
       </div>
       <div class="profileInfo">
-        <div><b>Hilary Homaii</b><small>Instructional design, curriculum development, and interactive learning design</small></div>
+        <div><b>Hilary Homaii</b><small>Instructional &amp; Learning Experience Designer</small></div>
         <a class="emailPill" href="mailto:hilaryhomaii@gmail.com">Email me</a>
       </div>
     </div>
@@ -2648,56 +2742,40 @@ section{padding-top:58px;padding-bottom:58px}
 
 <!-- WORK FIRST -->
 <section id="projects" class="wrap reveal">
-  <div class="sectionHead projectOrbitHead">
-    <h2>Different subjects. One problem-solving process.</h2>
-    <p>The subject changes. The work stays consistent: find the learning problem, expose the structure, build meaningful practice, and use learner evidence to improve the next decision.</p>
+  <div class="projectCleanHead">
+    <h2>Selected work</h2>
+    <p>Select a project to see the problem I identified, how I approached it, and what the design changed.</p>
   </div>
 
-  <div class="projectOrbitCue" aria-hidden="true">
-    <span>Hover a project to bring it forward. Use the arrows to move around the orbit.</span>
-    <b>Click to view the work</b>
-  </div>
+  <div class="projectShowcaseGrid">
+    <aside class="projectThinkingRail" aria-label="Project case studies">
+      <div class="projectCaseNav" aria-label="Choose a project">
+        <button class="projectCaseNavBtn active" type="button" data-project-case="0"><span>01</span><b>Billing Detective Lab</b></button>
+        <button class="projectCaseNavBtn" type="button" data-project-case="1"><span>02</span><b>Python Functions Review</b></button>
+        <button class="projectCaseNavBtn" type="button" data-project-case="2"><span>03</span><b>The First 90 Seconds</b></button>
+        <button class="projectCaseNavBtn" type="button" data-project-case="3"><span>04</span><b>RN Interview Preparation · Part A</b></button>
+        <button class="projectCaseNavBtn" type="button" data-project-case="4"><span>05</span><b>CBCS Interactive Platform</b></button>
+        <button class="projectCaseNavBtn" type="button" data-project-case="5"><span>06</span><b>Billing, Coding &amp; Insurance</b></button>
+      </div>
 
-  <div class="projectOrbitWorld" id="projectOrbitWorld" aria-label="Five selected learning-design projects moving slowly through a three-dimensional portfolio orbit. Hover a project or use the arrow controls to bring it forward.">
+      <div class="projectCaseCard" id="projectCaseCard" aria-live="polite">
+        <span class="projectCaseKicker">Project case study</span>
+        <h3 id="projectCaseTitle">Billing Detective Lab</h3>
+        <div class="projectCasePoint"><b>Problem I was solving</b><p id="projectCaseProblem">Students could repeat billing terms, yet the meaning broke down when similar concepts appeared together or when they had to decide what to do with a real claim.</p></div>
+        <div class="projectCasePoint"><b>How I approached it</b><p id="projectCaseThinking">I treated the gap as a transfer problem, not a memory problem. I turned the lesson into an investigation: learners had to find evidence, distinguish competing concepts, make a billing decision, and see what that decision caused next.</p></div>
+        <div class="projectCasePoint"><b>Outcome</b><p id="projectCaseDecision">The approach became part of a broader set of interactive billing and CCMA/CBCS learning tools. In cohorts using these methods, more than 90% of my students passed the certification exam.</p></div>
+        <a class="projectCaseOpen" id="projectCaseOpen" href="https://hlhomaee-del.github.io/activity043026/" target="_blank" rel="noopener">Open project <span>↗</span></a>
+      </div>
+    </aside>
+
+    <div class="projectOrbitColumn">
+      <div class="projectOrbitCue" aria-hidden="true"><span>Explore the work</span><b>Click a project to open</b></div>
+      <div class="projectOrbitWorld" id="projectOrbitWorld" aria-label="Six selected learning-design projects moving slowly through a three-dimensional portfolio orbit. Hover a project or use the arrow controls to bring it forward.">
     <div class="projectOrbitAtmosphere" aria-hidden="true"></div>
     <div class="projectOrbitDust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="projectOrbitStage" id="projectOrbitStage">
-      <a class="orbitProject" data-orbit-project="0" target="_blank" rel="noopener" href="https://tokougawa.github.io/billing-insurance/" aria-label="Open CCMA Billing, Coding and Insurance Mastery">
-        <div class="orbitProjectFrame">
-          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
-          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">CCMA Billing, Coding &amp; Insurance Mastery</span></div>
-          <div class="orbitPreviewWindow">
-            <iframe title="CCMA Billing, Coding and Insurance Mastery embedded preview" loading="lazy" src="https://tokougawa.github.io/billing-insurance/"></iframe>
-            <div class="orbitPreviewShade"><span>Live preview</span></div>
-          </div>
-          <div class="orbitProjectCopy">
-            <div class="orbitProjectEyebrow"><span>01 · Revenue-cycle learning</span><i></i></div>
-            <h3>Billing, Coding &amp; Insurance Mastery</h3>
-            <p>An interactive learning system that turns billing, coding, insurance, and revenue-cycle concepts into guided decisions and applied practice.</p>
-            <div class="orbitProjectTags"><span>billing &amp; insurance</span><span>applied reasoning</span><span>interactive practice</span></div>
-          </div>
-        </div>
-      </a>
-
-      <a class="orbitProject" data-orbit-project="1" target="_blank" rel="noopener" href="https://tokougawa.github.io/storyline-impression/" aria-label="Open The First 90 Seconds learning experience">
-        <div class="orbitProjectFrame">
-          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
-          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">The First 90 Seconds</span></div>
-          <div class="orbitPreviewWindow">
-            <iframe title="The First 90 Seconds embedded preview" loading="lazy" src="https://tokougawa.github.io/storyline-impression/"></iframe>
-            <div class="orbitPreviewShade"><span>Interactive preview</span></div>
-          </div>
-          <div class="orbitProjectCopy">
-            <div class="orbitProjectEyebrow"><span>02 · Professional communication</span><i></i></div>
-            <h3>The First 90 Seconds</h3>
-            <p>A polished interactive experience on first impressions, listening, relevance, and professional communication, with feedback and assessment.</p>
-            <div class="orbitProjectTags"><span>microlearning</span><span>interaction design</span><span>assessment</span></div>
-          </div>
-        </div>
-      </a>
-
-      <a class="orbitProject" data-orbit-project="2" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/activity043026/" aria-label="Open Billing Detective Lab">
+      <a class="orbitProject" data-orbit-project="0" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/activity043026/" aria-label="Open Billing Detective Lab">
         <div class="orbitProjectFrame">
           <span class="orbitProjectOpen" aria-hidden="true">↗</span>
           <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Billing Detective Lab</span></div>
@@ -2706,15 +2784,15 @@ section{padding-top:58px;padding-bottom:58px}
             <div class="orbitPreviewShade"><span>Live preview</span></div>
           </div>
           <div class="orbitProjectCopy">
-            <div class="orbitProjectEyebrow"><span>03 · Case-based learning</span><i></i></div>
+            <div class="orbitProjectEyebrow"><span>01 · Case-based billing</span><i></i></div>
             <h3>Billing Detective Lab</h3>
-            <p>Students investigate documentation, extract evidence, complete a claim pathway, and reason through paid, rejected, and denied outcomes.</p>
+            <p>An investigation-style billing experience that moves learners from documentation evidence to claim decisions, payer outcomes, and correction.</p>
             <div class="orbitProjectTags"><span>evidence extraction</span><span>claim reasoning</span><span>feedback logic</span></div>
           </div>
         </div>
       </a>
 
-      <a class="orbitProject" data-orbit-project="3" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/pythonfunctionsreview/" aria-label="Open Python Functions Review">
+      <a class="orbitProject" data-orbit-project="1" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/pythonfunctionsreview/" aria-label="Open Python Functions Review">
         <div class="orbitProjectFrame">
           <span class="orbitProjectOpen" aria-hidden="true">↗</span>
           <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Python Functions Review</span></div>
@@ -2723,10 +2801,44 @@ section{padding-top:58px;padding-bottom:58px}
             <div class="orbitPreviewShade"><span>Live preview</span></div>
           </div>
           <div class="orbitProjectCopy">
-            <div class="orbitProjectEyebrow"><span>04 · Programming practice</span><i></i></div>
+            <div class="orbitProjectEyebrow"><span>02 · Programming review</span><i></i></div>
             <h3>Python Functions Review</h3>
-            <p>A playful review experience using challenge, progression, immediate feedback, and learner momentum to strengthen practice and confidence.</p>
-            <div class="orbitProjectTags"><span>gamification</span><span>feedback</span><span>practice loop</span></div>
+            <p>A game-like retrieval and practice experience built to reactivate prerequisite Python knowledge before students moved into functions.</p>
+            <div class="orbitProjectTags"><span>retrieval practice</span><span>gamification</span><span>feedback</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="2" target="_blank" rel="noopener" href="https://tokougawa.github.io/storyline-impression/" aria-label="Open The First 90 Seconds learning experience">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">The First 90 Seconds</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="The First 90 Seconds embedded preview" loading="lazy" src="https://tokougawa.github.io/storyline-impression/"></iframe>
+            <div class="orbitPreviewShade"><span>Interactive preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>03 · Professional communication</span><i></i></div>
+            <h3>The First 90 Seconds</h3>
+            <p>A Storyline experience that makes first impressions, listening, relevance, and workplace communication observable and practiceable.</p>
+            <div class="orbitProjectTags"><span>Storyline</span><span>communication</span><span>microlearning</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="3" target="_blank" rel="noopener" href="https://hlhomaee-del.github.io/rninterview1/" aria-label="Open RN Interview Preparation, Part A">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">RN Interview Preparation · Part A</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="RN Interview Preparation, Part A embedded preview" loading="lazy" src="https://hlhomaee-del.github.io/rninterview1/"></iframe>
+            <div class="orbitPreviewShade"><span>Interactive preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>04 · Independent client project · Part A shown</span><i></i></div>
+            <h3>RN Interview Preparation</h3>
+            <p>Part A of a bilingual client project that helps an experienced nurse decode interviewer intent, structure stronger answers, strengthen professional English, and rehearse realistic interview decisions.</p>
+            <div class="orbitProjectTags"><span>interview strategy</span><span>Persian support</span><span>simulation</span></div>
           </div>
         </div>
       </a>
@@ -2740,10 +2852,27 @@ section{padding-top:58px;padding-bottom:58px}
             <div class="orbitPreviewShade"><span>Live preview</span></div>
           </div>
           <div class="orbitProjectCopy">
-            <div class="orbitProjectEyebrow"><span>05 · Certification learning</span><i></i></div>
+            <div class="orbitProjectEyebrow"><span>05 · Certification preparation</span><i></i></div>
             <h3>CBCS Interactive Platform</h3>
-            <p>A medical billing and coding platform combining content review, timed practice, visual explanation, performance reporting, and reflection.</p>
-            <div class="orbitProjectTags"><span>analytics</span><span>certification prep</span><span>multimodal design</span></div>
+            <p>A certification-prep system combining concept learning, flashcards, rationales, timed questions, performance feedback, and reflection.</p>
+            <div class="orbitProjectTags"><span>timed practice</span><span>rationales</span><span>certification prep</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="orbitProject" data-orbit-project="5" target="_blank" rel="noopener" href="https://tokougawa.github.io/billing-insurance/" aria-label="Open Billing, Coding and Insurance Mastery">
+        <div class="orbitProjectFrame">
+          <span class="orbitProjectOpen" aria-hidden="true">↗</span>
+          <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Billing, Coding &amp; Insurance Mastery</span></div>
+          <div class="orbitPreviewWindow">
+            <iframe title="Billing, Coding and Insurance Mastery embedded preview" loading="lazy" src="https://tokougawa.github.io/billing-insurance/"></iframe>
+            <div class="orbitPreviewShade"><span>Live preview</span></div>
+          </div>
+          <div class="orbitProjectCopy">
+            <div class="orbitProjectEyebrow"><span>06 · Revenue-cycle learning</span><i></i></div>
+            <h3>Billing, Coding &amp; Insurance Mastery</h3>
+            <p>An applied learning environment that connects insurance rules, billing terminology, claim decisions, and revenue-cycle consequences.</p>
+            <div class="orbitProjectTags"><span>billing &amp; insurance</span><span>workflow reasoning</span><span>interactive practice</span></div>
           </div>
         </div>
       </a>
@@ -2751,8 +2880,10 @@ section{padding-top:58px;padding-bottom:58px}
 
     <div class="orbitControls" aria-label="Portfolio orbit controls">
       <button class="orbitArrow orbitArrowPrev" id="orbitPrev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span></button>
-      <div class="orbitStatus" aria-live="polite"><b id="orbitStatusNow">1 / 5</b><span>Hover a project or use the arrows</span></div>
+      <div class="orbitStatus" aria-live="polite"><b id="orbitStatusNow">1 / 6</b><span>Hover a project or use the arrows</span></div>
       <button class="orbitArrow orbitArrowNext" id="orbitNext" type="button" aria-label="Next project"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
     </div>
   </div>
 </section>
@@ -4412,7 +4543,7 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
   const step=Math.PI*2/cards.length;
   const revolutionMs=240000; // very slow ambient orbit: ~4 minutes per revolution
   const ambientSpeed=(Math.PI*2)/revolutionMs;
-  let rotation=0;            // Billing begins directly in front.
+  let rotation=0;            // Billing Detective Lab begins directly in front.
   let targetRotation=null;
   let lastTime=performance.now();
   let raf=0;
@@ -4702,5 +4833,95 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
 })();
 </script>
 
+
+<script id="project-case-study-nav-v1">
+(()=>{
+  const data=[
+    {
+      title:'Billing Detective Lab',
+      problem:'Students could repeat billing terms, yet the meaning broke down when similar concepts appeared together or when they had to decide what to do with a real claim.',
+      thinking:'I treated the gap as a transfer problem, not a memory problem. I turned the lesson into an investigation: learners had to find evidence, distinguish competing concepts, make a billing decision, and see what that decision caused next.',
+      decision:'The same problem-solving approach became part of a broader set of billing and certification-prep experiences. In cohorts using these methods, more than 90% of my students passed the certification exam.',
+      href:'https://hlhomaee-del.github.io/activity043026/'
+    },
+    {
+      title:'Python Functions Review',
+      problem:'A faculty member was about to introduce functions, but many students could no longer retrieve the prerequisite Python ideas the new topic depended on.',
+      thinking:'Repeating the lecture would not show whether the knowledge was actually available. I built a fast retrieval loop with challenge, progression, immediate feedback, and repeated use of prior concepts so students had to reactivate what they knew.',
+      decision:'The independent review sustained practice without feeling like remediation. Students described it as feeling more like a game than a lesson and said they did not want to stop.',
+      href:'https://hlhomaee-del.github.io/pythonfunctionsreview/'
+    },
+    {
+      title:'The First 90 Seconds',
+      problem:'First impressions, listening, warmth, and professional presence are often taught as vague advice. Learners hear the words, but the behaviors themselves remain difficult to see and practice.',
+      thinking:'I made the invisible parts observable. Instead of explaining communication principles abstractly, I used short scenes, progressive reveals, choices, and feedback so learners could notice how attention, relevance, trust, and reciprocity change an interaction.',
+      decision:'The Storyline experience turns a soft-skill topic into something concrete and practiceable. It grows directly from workforce-preparation concepts I have taught to learners who later moved into healthcare roles.',
+      href:'https://tokougawa.github.io/storyline-impression/'
+    },
+    {
+      title:'RN Interview Preparation · Part A',
+      problem:'An independent Farsi-speaking nursing client had strong professional experience, but interview questions were difficult to interpret in English and her answers did not always reveal the strength of what she actually knew.',
+      thinking:'I diagnosed two separate problems: understanding the interviewer’s intent and expressing a professional story clearly under pressure. I designed bilingual support, question-intent decoding, answer structure, targeted vocabulary, and realistic rehearsal around those two needs.',
+      decision:'Part A of the project focused on building the reasoning and language behind stronger interview answers. The client used the experience in her preparation and successfully landed the job.',
+      href:'https://hlhomaee-del.github.io/rninterview1/',
+      part:'Independent client project · Part A shown'
+    },
+    {
+      title:'CBCS Interactive Platform',
+      problem:'Certification learners had to retain small distinctions, understand the rationale behind an answer, and retrieve that reasoning quickly enough to perform under timed exam conditions.',
+      thinking:'I separated learning from performance. Learners first encounter the concept and rationale, then use flashcards and checks to strengthen retrieval, and finally move into timed questions so accuracy and speed develop together.',
+      decision:'The platform creates a deliberate loop between concept learning, rationales, timed practice, performance feedback, and reflection so weak areas become visible and can be revisited instead of guessed at.',
+      href:'https://hlhomaee-del.github.io/cbcsbatch01/'
+    },
+    {
+      title:'Billing, Coding & Insurance',
+      problem:'Learners often recognized individual terms—deductible, coinsurance, authorization, rejection, denial—but did not understand how those rules interact across an actual revenue-cycle workflow.',
+      thinking:'I organized the learning around decisions and consequences rather than around a glossary. A rule appears where a biller would need it, and learners have to use it to decide what happens next.',
+      decision:'The experience connects insurance logic, claim and form practice, payer responses, and corrective action into one applied system so learners understand not only the term, but why it matters in the workflow.',
+      href:'https://tokougawa.github.io/billing-insurance/'
+    }
+  ];
+  const buttons=[...document.querySelectorAll('.projectCaseNavBtn')];
+  const cards=[...document.querySelectorAll('#projectOrbitWorld .orbitProject')];
+  const title=document.getElementById('projectCaseTitle');
+  const problem=document.getElementById('projectCaseProblem');
+  const thinking=document.getElementById('projectCaseThinking');
+  const decision=document.getElementById('projectCaseDecision');
+  const open=document.getElementById('projectCaseOpen');
+  const card=document.getElementById('projectCaseCard');
+  if(!buttons.length||!cards.length||!title) return;
+
+  let selected=0;
+  const show=i=>{
+    if(i<0||i>=data.length)return;
+    selected=i;
+    const d=data[i];
+    title.textContent=d.title;problem.textContent=d.problem;thinking.textContent=d.thinking;decision.textContent=d.decision;open.href=d.href;
+    card?.querySelector('.projectPartBadge')?.remove();
+    if(d.part && card){
+      const badge=document.createElement('span');badge.className='projectPartBadge';badge.textContent=d.part;
+      title.insertAdjacentElement('beforebegin',badge);
+    }
+    buttons.forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',n===i?'true':'false')});
+  };
+
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+    show(i);
+    cards[i]?.focus({preventScroll:true});
+  }));
+
+  cards.forEach((card,i)=>{
+    card.addEventListener('focus',()=>show(i));
+    card.addEventListener('pointerenter',()=>show(i));
+  });
+
+  const observer=new MutationObserver(()=>{
+    const i=cards.findIndex(c=>c.classList.contains('isFront'));
+    if(i>=0 && i!==selected) show(i);
+  });
+  cards.forEach(c=>observer.observe(c,{attributes:true,attributeFilter:['class']}));
+  show(0);
+})();
+</script>
 </body>
 </html>
