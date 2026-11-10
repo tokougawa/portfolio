@@ -2447,7 +2447,7 @@ section{padding-top:58px;padding-bottom:58px}
   opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;
   background:linear-gradient(135deg,rgba(8,21,28,.79),rgba(13,37,45,.74))!important;
   backdrop-filter:blur(8px) saturate(.72);-webkit-backdrop-filter:blur(8px) saturate(.72);
-  transition:opacity 1.05s ease,visibility 1.05s ease!important;
+  transition:opacity .25s ease,visibility .25s ease!important;
 }
 #source-problem.cinematicGuide .bookRevealPage.diagnosticMode #diagnosticStage{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 #source-problem.cinematicGuide #diagnosticStage .diagnosticReveal{
@@ -2463,9 +2463,8 @@ section{padding-top:58px;padding-bottom:58px}
   transform:translateX(-55%) rotate(4deg);animation:diagGlassSweep 7s ease-in-out infinite;
 }
 #source-problem.cinematicGuide .bookRevealPage[data-diagnostic="one"] #diagnosticStage .diagnosticReveal:first-child,
-#source-problem.cinematicGuide .bookRevealPage[data-diagnostic="two"] #needFindReveal{display:block!important;animation:diagWindowIn .9s cubic-bezier(.18,.82,.2,1) both!important}
+#source-problem.cinematicGuide .bookRevealPage[data-diagnostic="two"] #needFindReveal{display:block!important;animation:diagWindowIn .32s cubic-bezier(.18,.82,.2,1) both!important}
 #source-problem.cinematicGuide #needFindReveal{display:none!important}
-#source-problem.cinematicGuide .diagnosticReveal.evaporating{animation:diagWindowOut .7s cubic-bezier(.4,0,.6,1) both!important;pointer-events:none!important}
 #source-problem.cinematicGuide .diagnosticPromptRow{position:relative;z-index:2;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important}
 #source-problem.cinematicGuide .diagnosticPromptTitle{
   color:#f6fbfa!important;font-family:"Cormorant Garamond",serif!important;font-size:clamp(42px,6vw,72px)!important;
@@ -2485,40 +2484,34 @@ section{padding-top:58px;padding-bottom:58px}
   border-radius:22px!important;background:rgba(245,251,249,.96)!important;color:#17343d!important;border:1px solid rgba(255,255,255,.72)!important;
   box-shadow:0 18px 36px rgba(0,0,0,.18)!important
 }
-#source-problem.cinematicGuide .diagnosticAnswer.show{display:block!important;animation:diagAnswerIn .7s cubic-bezier(.2,.8,.2,1) both!important}
+#source-problem.cinematicGuide .diagnosticAnswer.show{display:block!important;animation:diagAnswerIn .28s cubic-bezier(.2,.8,.2,1) both!important}
 #source-problem.cinematicGuide .diagnosticAnswer p{color:#17343d!important;font-size:clamp(17px,2.2vw,21px)!important;line-height:1.55!important;font-weight:650!important}
-.diagAdvance{
-  appearance:none;border:0;margin-top:18px;min-height:50px;padding:13px 19px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(135deg,#f4c76c,#f0d894);color:#1a333a;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
-  box-shadow:0 9px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.5);transition:.2s ease
-}
-.diagAdvance:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(0,0,0,.24),0 0 24px rgba(244,199,108,.18)}
-.diagAdvance:focus-visible,.designStoryControl:focus-visible{outline:4px solid #f4c76c;outline-offset:4px}
+.designStoryControl:focus-visible,.designStoryViewport:focus-visible{outline:3px solid #f4c76c;outline-offset:3px}
 @keyframes diagWindowIn{0%{opacity:0;transform:translateY(28px) scale(.96);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
-@keyframes diagWindowOut{0%{opacity:1;filter:none;transform:none}55%{opacity:.45;filter:blur(8px);transform:scale(1.015)}100%{opacity:0;filter:blur(24px);transform:translateY(-22px) scale(1.04)}}
 @keyframes diagAnswerIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes diagGlassSweep{0%,68%{transform:translateX(-65%) rotate(4deg);opacity:0}74%{opacity:1}88%{transform:translateX(65%) rotate(4deg);opacity:.8}100%{transform:translateX(65%) rotate(4deg);opacity:0}}
 
-/* When the diagnosis is complete, the same physical stage becomes a design-process booklet. */
-#designStoryWalkthrough{display:none;max-width:1120px;margin:0 auto;opacity:0;transform:translateY(28px) scale(.985)}
-#source-problem.showWalkthrough .bookRevealShell{opacity:0!important;filter:blur(16px)!important;transform:scale(.975)!important;pointer-events:none!important;height:0!important;margin:0!important;overflow:hidden!important}
+/* The source and design steps share one walkthrough. */
+#designStoryWalkthrough{display:none;max-width:1120px;margin:0 auto;scroll-margin-top:110px;opacity:0;transform:translateY(28px) scale(.985)}
 #source-problem.showWalkthrough #designStoryWalkthrough{display:block;animation:walkthroughEnter 1s cubic-bezier(.2,.82,.18,1) .18s forwards}
 @keyframes walkthroughEnter{to{opacity:1;transform:none}}
 .designStoryShell{position:relative;border-radius:34px;padding:12px;background:linear-gradient(145deg,rgba(31,54,62,.98),rgba(14,31,38,.99));box-shadow:0 36px 90px rgba(18,43,52,.24),0 0 0 1px rgba(255,255,255,.08) inset;overflow:hidden}
 .designStoryShell::before{content:"";position:absolute;inset:-45%;pointer-events:none;background:conic-gradient(from 180deg,transparent,rgba(122,232,217,.07),transparent 28%,rgba(244,199,108,.06),transparent 55%);animation:storyAura 28s linear infinite}
 @keyframes storyAura{to{transform:rotate(360deg)}}
-.designStoryChrome{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:14px 16px 16px;color:#eaf4f1}
+.designStoryChrome{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:10px 12px 2px;color:#eaf4f1}
 .designStoryIdentity small{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#8fb6b7;margin-bottom:4px}
 .designStoryIdentity strong{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.03em}
 .designStoryProgress{display:flex;align-items:center;gap:7px}
 .designStoryDot{width:9px;height:9px;border-radius:50%;background:rgba(213,235,230,.22);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;transition:.35s ease}
 .designStoryDot.active{width:30px;border-radius:999px;background:#82d8ca;box-shadow:0 0 18px rgba(130,216,202,.48)}
-.designStoryViewport{position:relative;z-index:2;background:linear-gradient(135deg,#f8fbfa,#f2f7f6);border-radius:26px;min-height:660px;max-height:min(78vh,850px);overflow:auto;overscroll-behavior:contain;box-shadow:0 1px 0 rgba(255,255,255,.85) inset}
-.designStoryPage{display:none;min-height:650px;padding:clamp(22px,3.2vw,38px);transform-origin:50% 20%}
-.designStoryPage.active{display:block;animation:storyPageIn .72s cubic-bezier(.2,.82,.2,1) both}
-.designStoryPage.leaving{display:block;position:absolute;inset:0;animation:storyPageOut .4s ease both;pointer-events:none}
+.designStoryViewport{position:relative;z-index:2;background:linear-gradient(135deg,#f8fbfa,#f2f7f6);border-radius:26px;min-height:min(440px,54vh);max-height:min(61vh,740px);overflow:auto;box-shadow:0 1px 0 rgba(255,255,255,.85) inset}
+.designStoryPage{display:none;padding:clamp(18px,3.2vw,38px);transform-origin:50% 20%}
+.designStoryPage:first-child{padding:0}
+#designStoryWalkthrough .bookRevealPage{cursor:auto}
+#source-problem.cinematicGuide #designStoryWalkthrough .bookRevealPage.diagnosticMode{min-height:0!important;height:min(520px,58vh)}
+#source-problem.cinematicGuide #designStoryWalkthrough #diagnosticStage{overflow:auto;align-items:safe center;padding:clamp(14px,3vw,38px)!important}
+.designStoryPage.active{display:block;animation:storyPageIn .42s cubic-bezier(.2,.82,.2,1) both}
 @keyframes storyPageIn{from{opacity:0;transform:translateX(30px) rotateY(-2deg) scale(.99);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes storyPageOut{to{opacity:0;transform:translateX(-22px) rotateY(2deg) scale(.99);filter:blur(8px)}}
 .designStoryPage > section{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;opacity:1!important;transform:none!important}
 .designStoryPage .stepModule,.designStoryPage #practice-next{display:block!important}
 .designStoryPage .stepGate{max-width:none!important}
@@ -2526,15 +2519,17 @@ section{padding-top:58px;padding-bottom:58px}
 .designStoryPage #practice-next{padding:0!important}
 .designStoryPage #practice-next .practiceStrip{max-width:none!important;margin-top:0!important}
 .designStoryPage #practice-next .practicePreviewIntro{margin-top:18px}
-.designStoryNav{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 10px 4px}
+.designStoryNav{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:9px 8px}
+.designStoryNavMiddle{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.designStoryControl.playback{min-height:40px;padding:8px 12px}
 .designStoryControl{appearance:none;border:1px solid rgba(164,218,207,.22);border-radius:999px;min-height:48px;padding:11px 17px;cursor:pointer;background:rgba(255,255,255,.07);color:#e9f3f0;font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.2s ease}
 .designStoryControl:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.12);border-color:rgba(164,218,207,.38)}
 .designStoryControl.next{justify-self:end;background:linear-gradient(135deg,#b99547,#f4c76c);color:#13292f;border-color:rgba(255,236,180,.8);box-shadow:0 10px 24px rgba(0,0,0,.22),0 0 24px rgba(244,199,108,.14)}
-.designStoryControl.prev{justify-self:start}.designStoryControl:disabled{opacity:.25;cursor:default}
-.designStoryPageName{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8fb6b7;text-align:center;white-space:nowrap}
+.designStoryControl.prev{justify-self:start}.designStoryControl:disabled{opacity:.42;cursor:default}
+.designStoryPageName{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8fb6b7;text-align:center;line-height:1.3}
 
 /* High-end process cover page. */
-#designStoryWalkthrough .designSequence{display:grid!important;min-height:570px!important;place-items:center!important;margin:0!important;padding:40px!important;border:0!important;border-radius:24px!important;background:
+#designStoryWalkthrough .designSequence{display:grid!important;min-height:min(465px,52vh)!important;place-items:center!important;margin:0!important;padding:40px!important;border:0!important;border-radius:24px!important;background:
   radial-gradient(circle at 18% 18%,rgba(130,216,202,.18),transparent 28%),
   radial-gradient(circle at 82% 72%,rgba(244,199,108,.15),transparent 30%),
   linear-gradient(145deg,#172f38 0%,#1f4851 56%,#16343e 100%)!important;color:#fff!important;box-shadow:none!important;overflow:hidden;position:relative}
@@ -2553,12 +2548,13 @@ section{padding-top:58px;padding-bottom:58px}
  #source-problem.cinematicGuide #diagnosticStage{padding:18px!important}
  #source-problem.cinematicGuide .diagnosticPromptRow{align-items:flex-start!important;flex-direction:column!important}
  #source-problem.cinematicGuide .diagnosticButton{width:100%!important}
- .designStoryChrome{grid-template-columns:1fr}.designStoryProgress{justify-content:flex-start}.designStoryViewport{max-height:none;overflow:visible;min-height:560px}.designStoryPage{padding:18px;min-height:540px}
- .designStoryNav{grid-template-columns:1fr 1fr}.designStoryPageName{grid-column:1/-1;grid-row:1}.designStoryControl.prev{grid-column:1}.designStoryControl.next{grid-column:2}
- #designStoryWalkthrough .designSequence{min-height:500px!important;padding:28px 20px!important}
+ .designStoryChrome{grid-template-columns:1fr;gap:8px}.designStoryProgress{justify-content:flex-start}.designStoryPage{padding:14px}
+ .designStoryNav{grid-template-columns:1fr 1fr;gap:8px;padding:8px 4px}.designStoryNavMiddle{grid-column:1/-1;grid-row:1}.designStoryControl.prev{grid-column:1}.designStoryControl.next{grid-column:2}
+ #designStoryWalkthrough .designSequence{padding:24px 16px!important}
 }
 @media(prefers-reduced-motion:reduce){
  #source-problem.cinematicGuide #diagnosticStage,.designStoryPage.active,#designStoryWalkthrough,.diagnosticReveal,.diagnosticAnswer{animation:none!important;transition:none!important}
+ #source-problem.showWalkthrough #designStoryWalkthrough{opacity:1;transform:none}
  .designStoryShell::before,#source-problem.cinematicGuide #diagnosticStage .diagnosticReveal::before{animation:none!important}
 }
 </style>
@@ -2662,28 +2658,19 @@ section{padding-top:58px;padding-bottom:58px}
 @media(max-width:680px){.projectCaseNavBtn.active{transform:none!important}.projectCaseNavBtn:hover,.projectCaseNavBtn:focus-visible{transform:none!important}}
 </style>
 <style>
-/* Privacy-safe public portfolio layer */
+/* Portfolio banner and contact details */
 body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .publicPortfolioNotice{position:sticky;top:0;z-index:120;background:linear-gradient(90deg,#1c2338,#374569);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
 .publicPortfolioNotice .noticeInner{width:min(1230px,calc(100% - 34px));margin:auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;font-size:13px;font-weight:750;text-align:center}
 .publicPortfolioNotice .noticeDot{width:9px;height:9px;border-radius:50%;background:#9fe4c1;box-shadow:0 0 0 5px rgba(159,228,193,.12)}
 nav{top:38px!important}
-.protectedPreview{min-height:250px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;border-radius:18px;background:radial-gradient(circle at 20% 20%,rgba(131,199,255,.23),transparent 35%),radial-gradient(circle at 80% 70%,rgba(239,155,188,.22),transparent 40%),linear-gradient(135deg,#f8fbff,#fff8fb);border:1px solid rgba(40,48,70,.12);color:#1c2338}
-.protectedPreviewIcon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px;background:#fff;box-shadow:0 12px 28px rgba(52,60,91,.12);font-size:26px}
-.protectedPreview strong{font-size:16px;line-height:1.25}
-.protectedPreview span{max-width:390px;color:#65708a;font-size:13px;margin-top:7px}
-[data-protected-demo="true"]{cursor:pointer}
-.privateAccessPanel{width:min(1080px,calc(100% - 34px));margin:64px auto 30px;border:1px solid rgba(40,48,70,.12);border-radius:30px;background:rgba(255,255,255,.88);box-shadow:0 20px 60px rgba(52,60,91,.10);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center}
-.privateAccessPanel .eyebrow{display:inline-flex;padding:7px 11px;border-radius:999px;background:#eeebff;color:#4f5790;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
-.privateAccessPanel h2{margin:10px 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4vw,48px);line-height:1}
-.privateAccessPanel p{color:#65708a;margin:0;max-width:720px}
-.privateAccessActions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.privateAccessActions button,.privateAccessActions a{appearance:none;border:0;text-align:center;cursor:pointer}
 .emailRevealBox{display:none;margin-top:10px;padding:11px 13px;border-radius:14px;background:#ebfff3;border:1px solid rgba(65,139,100,.18);font-size:14px;font-weight:750;word-break:break-word}
-.emailRevealBox.show{display:block}
+.emailRevealBox.show{display:block;flex-basis:100%}
+#contact{scroll-margin-top:110px}
+.ctaActions button{font:inherit;font-weight:900}
 .publicUseNote{margin-top:12px!important;font-size:12px!important;color:#7a8398!important}
 .portfolioRights{width:min(1080px,calc(100% - 34px));margin:24px auto 56px;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.62);border:1px dashed rgba(40,48,70,.16);color:#65708a;font-size:12px;text-align:center}
-@media(max-width:760px){.privateAccessPanel{grid-template-columns:1fr}.publicPortfolioNotice .noticeInner{font-size:12px}nav{top:52px!important}}
+@media(max-width:760px){.publicPortfolioNotice .noticeInner{font-size:12px}nav{top:52px!important}}
 </style>
 <style id="itl-project-addon">
 /* Project 01: Immersive Training Lab. Keeps every existing project on its original colour after the shift. */
@@ -2743,7 +2730,7 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 <body><div class="publicPortfolioNotice">
 <div class="noticeInner">
 <span aria-hidden="true" class="noticeDot"></span>
-    Public portfolio · Explore the Immersive Training Lab. Other interactive demos are available to verified employers by request.
+    <a href="#projects">Explore the interactive project demos</a>
   </div>
 </div>
 <div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
@@ -2764,7 +2751,7 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 <p class="heroProfessionalSummary">Instructional designer and educator focused on turning complex, easily forgotten content into learning experiences people can understand, practice, and use. I begin by finding where learners lose the thread, then redesign the path with clear structure, purposeful interaction, feedback, and technology that supports the thinking.</p>
 <div class="heroActions">
 <a class="btn primary" href="#projects">See my work</a>
-<a class="btn secondary" href="#request-demo">Contact me</a>
+<a class="btn secondary" href="#contact">Contact me</a>
 </div>
 </div>
 <aside class="profileCard">
@@ -2778,7 +2765,7 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 <div class="profileInfo">
 <div><b>Hilary Homaii</b><small>Instructional &amp; Learning Experience Designer</small></div>
-<a class="emailPill" href="#request-demo">Email me</a>
+<a class="emailPill" href="#contact">Email me</a>
 </div>
 </div>
 </aside>
@@ -2831,13 +2818,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open Billing Detective Lab" class="orbitProject" data-orbit-project="1" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open Billing Detective Lab" class="orbitProject" data-orbit-project="1" href="https://hlhomaee-del.github.io/activity043026/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Billing Detective Lab</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for Billing Detective Lab embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="Billing Detective Lab preview" src="https://hlhomaee-del.github.io/activity043026/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>02 · Case-based billing</span><i></i></div>
@@ -2847,13 +2834,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open Python Functions Review" class="orbitProject" data-orbit-project="2" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open Python Functions Review" class="orbitProject" data-orbit-project="2" href="https://hlhomaee-del.github.io/pythonfunctionsreview/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Python Functions Review</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for Python Functions Review embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="Python Functions Review preview" src="https://hlhomaee-del.github.io/pythonfunctionsreview/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>03 · Programming review</span><i></i></div>
@@ -2863,13 +2850,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open The First 90 Seconds learning experience" class="orbitProject" data-orbit-project="3" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open The First 90 Seconds learning experience" class="orbitProject" data-orbit-project="3" href="https://tokougawa.github.io/storyline-impression/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">The First 90 Seconds</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for The First 90 Seconds embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="The First 90 Seconds preview" src="https://tokougawa.github.io/storyline-impression/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>04 · Professional communication</span><i></i></div>
@@ -2879,13 +2866,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open RN Interview Preparation, Part A" class="orbitProject" data-orbit-project="4" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open RN Interview Preparation, Part A" class="orbitProject" data-orbit-project="4" href="https://hlhomaee-del.github.io/rninterview1/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">RN Interview Preparation · Part A</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for RN Interview Preparation, Part A embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="RN Interview Preparation, Part A preview" src="https://hlhomaee-del.github.io/rninterview1/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>05 · Independent client project · Part A shown</span><i></i></div>
@@ -2895,13 +2882,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open CBCS Interactive Platform" class="orbitProject" data-orbit-project="5" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open CBCS Interactive Platform" class="orbitProject" data-orbit-project="5" href="https://hlhomaee-del.github.io/cbcsbatch01/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">CBCS Interactive Platform</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for CBCS Interactive Platform embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="CBCS Interactive Platform preview" src="https://hlhomaee-del.github.io/cbcsbatch01/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>06 · Certification preparation</span><i></i></div>
@@ -2911,13 +2898,13 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </div>
 </a>
-<a aria-label="Open Billing, Coding and Insurance Mastery" class="orbitProject" data-orbit-project="6" data-protected-demo="true" href="#request-demo">
+<a aria-label="Open Billing, Coding and Insurance Mastery" class="orbitProject" data-orbit-project="6" href="https://tokougawa.github.io/billing-insurance/" target="_blank" rel="noopener">
 <div class="orbitProjectFrame">
 <span aria-hidden="true" class="orbitProjectOpen">↗</span>
 <div class="sitePreviewBar orbitPreviewBar"><span class="browserDot one"></span><span class="browserDot two"></span><span class="browserDot three"></span><span class="previewAddress">Billing, Coding &amp; Insurance Mastery</span></div>
 <div class="orbitPreviewWindow">
-<div aria-label="Protected preview for Billing, Coding and Insurance Mastery embedded preview" class="protectedPreview"><div class="protectedPreviewIcon">◫</div><strong>Interactive demo protected in public view</strong><span>Design rationale remains visible. Full walkthrough available to verified employers.</span></div>
-<div class="orbitPreviewShade"><span>Protected preview</span></div>
+<iframe title="Billing, Coding and Insurance Mastery preview" src="https://tokougawa.github.io/billing-insurance/" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+<div class="orbitPreviewShade"><span>Live preview</span></div>
 </div>
 <div class="orbitProjectCopy">
 <div class="orbitProjectEyebrow"><span>07 · Revenue-cycle learning</span><i></i></div>
@@ -2958,7 +2945,7 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 <div>
 <span class="miniKicker">You have seen what I build.</span>
 <h2>Now watch the decisions behind the design.</h2>
-<p>One example. One learning problem. The design unfolds only as you open each step.</p>
+<p>One learning problem, from the source passage to the interactive design. Reveal the example to start.</p>
 </div>
 <a class="btn primary" href="#science-demo">Open the live example →</a>
 </div>
@@ -2969,7 +2956,7 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </section>
 <section class="wrap reveal sourceProblem exampleGuide" id="source-problem">
 <div class="bookRevealShell">
-<div aria-label="Reveal the example passage" class="bookRevealPage" id="bookRevealPage" role="button" tabindex="0">
+<div aria-label="Reveal the example and start the walkthrough" class="bookRevealPage" id="bookRevealPage" role="button" tabindex="0">
 <div aria-hidden="true" class="bookText">
 <p>Blood pressure is influenced by cardiac output and systemic vascular resistance. Cardiac output is the amount of blood the heart pumps each minute and is determined by heart rate and stroke volume. Stroke volume is influenced by preload, venous return, myocardial contractility, and circulating blood volume. Systemic vascular resistance reflects the opposition blood encounters as it moves through the systemic circulation. Constriction of arterioles increases resistance, while relaxation of vascular smooth muscle lowers resistance.</p>
 <p>When renal perfusion decreases, sodium delivery to the macula densa falls, or sympathetic beta-1 stimulation increases, juxtaglomerular cells of the kidney release renin. Renin acts on angiotensinogen, a plasma protein synthesized by the liver, and converts it to angiotensin I. Angiotensin I has relatively little direct biologic activity. Angiotensin-converting enzyme, found on vascular endothelial surfaces and prominently in the pulmonary circulation, converts angiotensin I to angiotensin II.</p>
@@ -2978,27 +2965,25 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 <p>Diuretics lower blood pressure by increasing sodium and water excretion, thereby reducing intravascular volume, although electrolyte effects differ by drug class. Vasodilators reduce blood pressure by relaxing vascular smooth muscle and lowering systemic vascular resistance. Beta blockers can reduce heart rate, contractility, and renin release. Calcium channel blockers may reduce vascular tone and, depending on the agent, cardiac conduction or contractility. Learners must connect each drug class with its site of action, effect on resistance or volume, adverse effects, laboratory monitoring, contraindications, and patient teaching while also distinguishing which findings require immediate intervention.</p>
 </div>
 <div aria-hidden="true" class="blankCover" id="blankCover">
-<div class="coverPrompt"><b>Click on the page</b><span>Reveal the example</span></div>
+<div class="coverPrompt"><b>Reveal the example</b><span>Start walkthrough</span></div>
 <div aria-hidden="true" class="vaporSpecks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 </div>
 </div>
-<div aria-hidden="false" class="diagnosticStage ready" id="diagnosticStage">
+<div aria-hidden="true" class="diagnosticStage" id="diagnosticStage">
 <div class="diagnosticReveal">
 <div class="diagnosticPromptRow">
 <div class="diagnosticPromptTitle">What do I notice?</div>
-<button class="diagnosticButton" id="diagnoseProblemBtn" type="button"><span>01</span> Reveal</button>
 </div>
-<div class="diagnosticAnswer" id="diagnoseProblemAnswer">
+<div class="diagnosticAnswer show" id="diagnoseProblemAnswer">
 <p>Too much information at once. The important ideas are competing for attention, so the structure is hard to see.</p>
 </div>
 </div>
-<div class="diagnosticReveal second ready" id="needFindReveal">
+<div class="diagnosticReveal second" id="needFindReveal">
 <div class="diagnosticPromptRow">
 <div class="diagnosticPromptTitle">What do I need to find?</div>
-<button class="diagnosticButton" id="needFindBtn" type="button"><span>02</span> Reveal</button>
 </div>
-<div class="diagnosticAnswer" id="needFindAnswer">
+<div class="diagnosticAnswer show" id="needFindAnswer">
 <p>A smaller structure that can organize everything else.</p>
 </div>
 </div>
@@ -3008,12 +2993,12 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </section>
 <section class="wrap reveal sciSection stepModule available" id="pressure-model">
-<button aria-expanded="false" class="stepGate" data-open-step="pressureStep" id="stepGate1" type="button">
+<button aria-expanded="true" class="stepGate" data-open-step="pressureStep" id="stepGate1" type="button">
 <span class="stepGateNo">01</span>
 <strong>Give learners two variables before giving them twenty facts.</strong>
 <small>Click to reveal</small>
 </button>
-<div aria-hidden="true" class="stepModuleContent" id="pressureStep">
+<div aria-hidden="false" class="stepModuleContent open" id="pressureStep">
 <p class="moduleInstruction">Move the two controls and watch what changes.</p>
 <div class="sciPanel">
 <div class="sciControls">
@@ -3078,12 +3063,12 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </section>
 <section class="wrap reveal sciSection stepModule available" id="raas-model">
-<button aria-expanded="false" class="stepGate" data-open-step="raasStep" id="stepGate2" type="button">
+<button aria-expanded="true" class="stepGate" data-open-step="raasStep" id="stepGate2" type="button">
 <span class="stepGateNo">02</span>
 <strong>Turn the pathway into a chain the learner can run.</strong>
 <small>Click to reveal</small>
 </button>
-<div aria-hidden="true" class="stepModuleContent" id="raasStep">
+<div aria-hidden="false" class="stepModuleContent open" id="raasStep">
 <div class="raasWorkbench">
 <div class="raasToolbar">
 <div class="raasPrompt">
@@ -3244,12 +3229,12 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 </div>
 </section>
 <section class="wrap reveal sciSection stepModule available" id="drug-logic">
-<button aria-expanded="false" class="stepGate" data-open-step="drugStep" id="stepGate3" type="button">
+<button aria-expanded="true" class="stepGate" data-open-step="drugStep" id="stepGate3" type="button">
 <span class="stepGateNo">03</span>
 <strong>Put the medication on the place it changes the system.</strong>
 <small>Click to reveal</small>
 </button>
-<div aria-hidden="true" class="stepModuleContent" id="drugStep">
+<div aria-hidden="false" class="stepModuleContent open" id="drugStep">
 <div class="sciCard">
 <div class="sciDrugTabs">
 <button class="sciDrug active" data-drug="diuretic">Diuretic</button>
@@ -3519,34 +3504,21 @@ html:has(.itlSampleDialog[open]){overflow:hidden}
 <small>That is the method. The work above shows it applied to clinical reasoning, medical billing, mathematics, and programming.</small>
 </div>
 </section>
-<section aria-labelledby="privateAccessTitle" class="privateAccessPanel" id="request-demo">
+<section class="wrap reveal" id="contact">
+<div class="cta">
 <div>
-<span class="eyebrow">Verified employer access</span>
-<h2 id="privateAccessTitle">Request access to other demos.</h2>
-<p>
-      The Immersive Training Lab is open to explore. For an interview or hiring review, I can
-      provide a guided walkthrough or temporary access to the other projects.
-    </p>
+<h2>Let’s talk.</h2>
+<p>Get in touch about a role, a project, or a guided walkthrough.</p>
 <p class="publicUseNote">
       Portfolio examples use demonstration or fictionalized data where applicable. Original
       instructional design, curriculum architecture, interaction logic, and written content
       remain the creator’s work.
     </p>
 </div>
-<div class="privateAccessActions">
-<button class="btn primary" id="revealEmail" type="button">Reveal contact email</button>
-<a class="btn secondary" href="#projects">Return to selected work</a>
-<div aria-live="polite" class="emailRevealBox" id="emailRevealBox"></div>
-</div>
-</section><section class="wrap reveal" id="contact">
-<div class="cta">
-<div>
-<h2>Let’s talk.</h2>
-<p>For a verified hiring conversation, I can share a live walkthrough, additional samples, or temporary access to selected interactive projects.</p>
-</div>
 <div class="ctaActions">
-<a class="btn primary" href="#request-demo">Request project access</a>
+<button class="btn primary" id="revealEmail" type="button">Reveal contact email</button>
 <a class="btn secondary" href="#hero">Back to top</a>
+<div aria-live="polite" class="emailRevealBox" id="emailRevealBox"></div>
 </div>
 </div>
 </section>
@@ -4225,40 +4197,6 @@ applySciRaasBlocks();
 
 
 
-// Guided example: the source passage reveals on click, while all reveal controls remain visible from the start.
-const bookRevealPage=document.getElementById('bookRevealPage');
-const diagnosticStage=document.getElementById('diagnosticStage');
-const diagnoseProblemBtn=document.getElementById('diagnoseProblemBtn');
-const diagnoseProblemAnswer=document.getElementById('diagnoseProblemAnswer');
-const needFindReveal=document.getElementById('needFindReveal');
-const needFindBtn=document.getElementById('needFindBtn');
-const needFindAnswer=document.getElementById('needFindAnswer');
-const designSequence=document.getElementById('designSequence');
-let exampleOpened=false;
-function revealBookExample(){
-  if(exampleOpened||!bookRevealPage)return;
-  exampleOpened=true;
-  bookRevealPage.classList.add('revealed');
-  bookRevealPage.querySelector('.bookText')?.setAttribute('aria-hidden','false');
-  setTimeout(()=>{
-    diagnosticStage?.classList.add('ready');
-    diagnosticStage?.setAttribute('aria-hidden','false');
-  },650);
-}
-bookRevealPage?.addEventListener('click',revealBookExample);
-bookRevealPage?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();revealBookExample();}});
-
-diagnoseProblemBtn?.addEventListener('click',()=>{
-  diagnoseProblemAnswer?.classList.add('show');
-  needFindReveal?.classList.add('ready');
-});
-needFindBtn?.addEventListener('click',()=>{
-  needFindAnswer?.classList.add('show');
-  designSequence?.classList.add('ready');
-  designSequence?.setAttribute('aria-hidden','false');
-  document.getElementById('pressure-model')?.classList.add('available');
-});
-
 document.querySelectorAll('[data-open-step]').forEach(gate=>{
   const target=document.getElementById(gate.dataset.openStep);
   const label=gate.querySelector('small');
@@ -4546,8 +4484,6 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
 </script>
 <style id="always-visible-guided-reveal-controls">
 /* Keep the thinking pathway discoverable even before the source-text cover is opened. */
-#source-problem .diagnosticStage{opacity:1!important;transform:none!important;pointer-events:auto!important}
-#source-problem .diagnosticReveal.second{display:block!important}
 #source-problem .designSequence{display:block!important}
 #pressure-model.stepModule,#raas-model.stepModule,#drug-logic.stepModule{display:block!important}
 </style>
@@ -4714,143 +4650,162 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
 <script id="cinematic-design-story-script-v16">
 (()=>{
   const source=document.getElementById('source-problem');
-  const bookShell=source?.querySelector('.bookRevealShell');
+  const bookShell=source.querySelector('.bookRevealShell');
   const book=document.getElementById('bookRevealPage');
+  const bookText=book.querySelector('.bookText');
   const diag=document.getElementById('diagnosticStage');
-  const first=diag?.querySelector('.diagnosticReveal:first-child');
-  const second=document.getElementById('needFindReveal');
-  const firstBtn=document.getElementById('diagnoseProblemBtn');
-  const firstAnswer=document.getElementById('diagnoseProblemAnswer');
-  const secondBtn=document.getElementById('needFindBtn');
-  const secondAnswer=document.getElementById('needFindAnswer');
   const sequence=document.getElementById('designSequence');
-  if(!source||!bookShell||!book||!diag||!first||!second||!sequence) return;
+  const nodes=[bookShell,sequence,...['pressure-model','raas-model','drug-logic','practice-next'].map(id=>document.getElementById(id))];
+  const stages=[
+    {page:0,name:'Source passage'},
+    {page:0,name:'What I notice',insight:'one'},
+    {page:0,name:'What I need to find',insight:'two'},
+    {page:1,name:'How I approach the problem'},
+    {page:2,name:'Two variables'},
+    {page:3,name:'Run the chain'},
+    {page:4,name:'Medication logic'},
+    {page:5,name:'Practice & transfer'},
+  ];
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playbackDelay=2000;
 
   source.classList.add('cinematicGuide');
-  // Put the thinking prompts over the source itself so their relationship is unmistakable.
   book.appendChild(diag);
-  diag.classList.remove('ready');
-  second.classList.remove('ready');
   diag.setAttribute('aria-hidden','true');
-  book.dataset.diagnostic='one';
 
-  let overlayScheduled=false;
-  const scheduleOverlay=()=>{
-    if(overlayScheduled) return;
-    overlayScheduled=true;
-    window.setTimeout(()=>{
-      book.classList.add('diagnosticMode');
-      diag.setAttribute('aria-hidden','false');
-    },1850);
-  };
-  book.addEventListener('click',scheduleOverlay);
-  book.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') scheduleOverlay();});
+  sequence.innerHTML=`<div class="processCover"><span class="processKicker">The design logic</span><div class="sequenceIntro">How I approach the problem</div><p>I reduce the noise, expose the structure, build interaction around the causal decision, and then make the learner meet the same idea again through practice and transfer.</p><div class="processPath"><span>Find the problem</span><i>→</i><span>Isolate the structure</span><i>→</i><span>Make it interactive</span><i>→</i><span>Test transfer</span></div></div>`;
 
-  const addAdvance=(answer,label,handler)=>{
-    if(!answer || answer.querySelector('.diagAdvance')) return;
-    const b=document.createElement('button');
-    b.type='button';b.className='diagAdvance';b.textContent=label;
-    b.addEventListener('click',e=>{e.stopPropagation();handler();});
-    answer.appendChild(b);
-  };
-
-  firstBtn?.addEventListener('click',()=>{
-    addAdvance(firstAnswer,'Next insight →',()=>{
-      first.classList.add('evaporating');
-      window.setTimeout(()=>{
-        book.dataset.diagnostic='two';
-        first.classList.remove('evaporating');
-        second.classList.add('storyVisible');
-        secondBtn?.focus({preventScroll:true});
-      },620);
-    });
-  });
-
-  // Build one contained, page-by-page process stage from the existing interactive sections.
-  const pressure=document.getElementById('pressure-model');
-  const raas=document.getElementById('raas-model');
-  const drug=document.getElementById('drug-logic');
-  const practice=document.getElementById('practice-next');
-  const nodes=[sequence,pressure,raas,drug,practice].filter(Boolean);
-  const names=['How I approach it','Two variables','Run the chain','Medication logic','Practice & transfer'];
-
-  sequence.innerHTML=`<div class="processCover"><span class="processKicker">The design logic</span><div class="sequenceIntro">How I approach the problem</div><p>I reduce the noise, expose the structure, build interaction around the causal decision, and then make the learner meet the same idea again through practice and transfer.</p><div class="processPath"><span>Find the problem</span><i>→</i><span>Expose structure</span><i>→</i><span>Build interaction</span><i>→</i><span>Practice</span><i>→</i><span>Transfer</span></div></div>`;
-  sequence.classList.add('ready');
-
+  const controls=(position)=>`
+    <div class="designStoryNav ${position}" role="group" aria-label="Walkthrough controls ${position==='top'?'above':'below'} the page">
+      <button class="designStoryControl prev" type="button">← Previous</button>
+      <div class="designStoryNavMiddle">
+        <span class="designStoryPageName" ${position==='top'?'aria-live="polite"':'aria-hidden="true"'}></span>
+        <button class="designStoryControl playback" type="button">Pause</button>
+      </div>
+      <button class="designStoryControl next" type="button">Next step →</button>
+    </div>`;
   const walkthrough=document.createElement('div');
   walkthrough.id='designStoryWalkthrough';
-  walkthrough.setAttribute('aria-label','Step-by-step design process');
+  walkthrough.setAttribute('role','region');
+  walkthrough.setAttribute('aria-label','Watch Me Design walkthrough');
+  walkthrough.tabIndex=-1;
   walkthrough.innerHTML=`
     <div class="designStoryShell">
       <div class="designStoryChrome">
         <div class="designStoryIdentity"><small>Watch the design unfold</small><strong>From complexity to learning system</strong></div>
-        <div class="designStoryProgress" aria-label="Design process progress"></div>
+        <div class="designStoryProgress" aria-hidden="true"></div>
       </div>
-      <div class="designStoryViewport"></div>
-      <div class="designStoryNav">
-        <button class="designStoryControl prev" type="button">← Previous</button>
-        <div class="designStoryPageName" aria-live="polite"></div>
-        <button class="designStoryControl next" type="button">Next step →</button>
-      </div>
+      ${controls('top')}
+      <div class="designStoryViewport" role="region" aria-label="Current design step" tabindex="0"></div>
+      ${controls('bottom')}
     </div>`;
   source.appendChild(walkthrough);
   const viewport=walkthrough.querySelector('.designStoryViewport');
   const progress=walkthrough.querySelector('.designStoryProgress');
-  const prev=walkthrough.querySelector('.prev');
-  const next=walkthrough.querySelector('.next');
-  const pageName=walkthrough.querySelector('.designStoryPageName');
-  const pages=[];
-  nodes.forEach((node,i)=>{
+  const pages=nodes.map((node,index)=>{
     const page=document.createElement('div');
     page.className='designStoryPage';
-    page.dataset.storyPage=String(i);
-    page.appendChild(node);
-    viewport.appendChild(page);pages.push(page);
-    const dot=document.createElement('span');dot.className='designStoryDot';dot.setAttribute('aria-hidden','true');progress.appendChild(dot);
+    if(index!==0) page.appendChild(node);
+    viewport.appendChild(page);
+    return page;
   });
-
-  let current=0,busy=false;
-  const dots=[...progress.children];
-  const render=(index,direction=1)=>{
-    if(busy||index<0||index>=pages.length) return;
-    const old=pages[current];const target=pages[index];
-    if(old===target && target.classList.contains('active')) return;
-    busy=true;
-    old?.classList.remove('active');
-    if(old&&old!==target){old.classList.add('leaving');window.setTimeout(()=>old.classList.remove('leaving'),430);}
-    current=index;
-    target.classList.add('active');
-    viewport.scrollTop=0;
-    // Keep the booklet itself centered when a new page is turned.
-    window.setTimeout(()=>{
-      const y=walkthrough.getBoundingClientRect().top+window.scrollY-92;
-      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
-    },45);
-    dots.forEach((d,i)=>d.classList.toggle('active',i===current));
-    pageName.textContent=`${String(current+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')} · ${names[current]||''}`;
-    prev.disabled=current===0;
-    next.textContent=current===pages.length-1?'Continue to framework →':'Next step →';
-    window.setTimeout(()=>{busy=false;},470);
-  };
-  render(0);
-
-  prev.addEventListener('click',()=>render(current-1,-1));
-  next.addEventListener('click',()=>{
-    if(current<pages.length-1){render(current+1,1);return;}
-    document.getElementById('design-book')?.scrollIntoView({behavior:'smooth',block:'start'});
+  const dots=stages.map(()=>{
+    const dot=document.createElement('span');
+    dot.className='designStoryDot';
+    progress.appendChild(dot);
+    return dot;
   });
+  const bars=[...walkthrough.querySelectorAll('.designStoryNav')].map(bar=>({
+    bar,
+    prev:bar.querySelector('.prev'),
+    next:bar.querySelector('.next'),
+    playback:bar.querySelector('.playback'),
+    label:bar.querySelector('.designStoryPageName'),
+  }));
 
-  secondBtn?.addEventListener('click',()=>{
-    addAdvance(secondAnswer,'See how I approach it →',()=>{
-      second.classList.add('evaporating');
-      window.setTimeout(()=>{
-        book.classList.remove('diagnosticMode');
-        source.classList.add('showWalkthrough');
-        diag.setAttribute('aria-hidden','true');
-        walkthrough.setAttribute('tabindex','-1');
-        walkthrough.focus({preventScroll:true});
-      },650);
+  let current=0, playing=false, timer;
+  const last=stages.length-1;
+
+  function setPlaying(on){
+    clearTimeout(timer);
+    playing=on && current<last;
+    bars.forEach(({playback})=>{
+      playback.textContent=playing?'Pause':current===last?'Replay':'Play';
     });
+    if(playing) timer=setTimeout(()=>render(current+1),playbackDelay);
+  }
+
+  function render(index){
+    current=index;
+    const {page,name,insight}=stages[current];
+    book.dataset.diagnostic=insight||'';
+    book.classList.toggle('diagnosticMode',Boolean(insight));
+    diag.setAttribute('aria-hidden',String(!insight));
+    bookText.setAttribute('aria-hidden',String(Boolean(insight)));
+    pages.forEach((node,i)=>{
+      const active=i===page;
+      node.classList.toggle('active',active);
+      node.inert=!active;
+    });
+    viewport.scrollTop=0;
+    dots.forEach((dot,i)=>dot.classList.toggle('active',i===current));
+    bars.forEach(({prev,next,label})=>{
+      label.textContent=`${current+1} / ${stages.length} · ${name}`;
+      prev.disabled=current===0;
+      next.textContent=current===last?'Continue to framework →':'Next step →';
+    });
+    setPlaying(playing);
+  }
+
+  function scrollTo(target){
+    target?.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'});
+  }
+
+  bars.forEach(({bar,prev,next,playback})=>{
+    const showFrom=(index)=>{
+      render(index);
+      if(bar.classList.contains('bottom')){
+        walkthrough.focus({preventScroll:true});
+        scrollTo(walkthrough);
+      }
+    };
+    prev.addEventListener('click',()=>{if(current>0) showFrom(current-1);});
+    next.addEventListener('click',()=>{
+      if(current<last) showFrom(current+1);
+      else scrollTo(document.getElementById('design-book'));
+    });
+    playback.addEventListener('click',()=>{
+      if(current===last) showFrom(0);
+      setPlaying(!playing);
+    });
+  });
+
+  // Keep the current step on screen while someone reads or tries its controls.
+  ['pointerdown','focusin','wheel'].forEach(event=>{
+    viewport.addEventListener(event,()=>{if(playing) setPlaying(false);});
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && playing) setPlaying(false);
+  });
+
+  function start(){
+    if(book.classList.contains('revealed')) return;
+    pages[0].appendChild(bookShell);
+    book.classList.add('revealed');
+    ['role','tabindex','aria-label'].forEach(attribute=>book.removeAttribute(attribute));
+    source.classList.add('showWalkthrough');
+    render(0);
+    walkthrough.focus({preventScroll:true});
+    scrollTo(walkthrough);
+    setPlaying(true);
+  }
+
+  book.addEventListener('click',start);
+  book.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();
+      start();
+    }
   });
 })();
 </script>
@@ -4872,52 +4827,44 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
         ['The Conversation Lab','Leadership development'],
         ['The Missing Field','Healthcare administration']
       ],
-      sample:true,
-      href:'https://tokougawa.github.io/training/',
-      external:true
+      sample:true
     },
     {
       title:'Billing Detective Lab',
       problem:'Students could repeat billing terms, yet the meaning broke down when similar concepts appeared together or when they had to decide what to do with a real claim.',
       thinking:'I treated the gap as a transfer problem, not a memory problem. I turned the lesson into an investigation: learners had to find evidence, distinguish competing concepts, make a billing decision, and see what that decision caused next.',
-      decision:'The same problem-solving approach became part of a broader set of billing and certification-prep experiences. In cohorts using these methods, more than 90% of my students passed the certification exam.',
-      href:'#request-demo'
+      decision:'The same problem-solving approach became part of a broader set of billing and certification-prep experiences. In cohorts using these methods, more than 90% of my students passed the certification exam.'
     },
     {
       title:'Python Functions Review',
       problem:'A faculty member was about to introduce functions, but many students could no longer retrieve the prerequisite Python ideas the new topic depended on.',
       thinking:'Repeating the lecture would not show whether the knowledge was actually available. I built a fast retrieval loop with challenge, progression, immediate feedback, and repeated use of prior concepts so students had to reactivate what they knew.',
-      decision:'The independent review sustained practice without feeling like remediation. Students described it as feeling more like a game than a lesson and said they did not want to stop.',
-      href:'#request-demo'
+      decision:'The independent review sustained practice without feeling like remediation. Students described it as feeling more like a game than a lesson and said they did not want to stop.'
     },
     {
       title:'The First 90 Seconds',
       problem:'First impressions, listening, warmth, and professional presence are often taught as vague advice. Learners hear the words, but the behaviors themselves remain difficult to see and practice.',
       thinking:'I made the invisible parts observable. Instead of explaining communication principles abstractly, I used short scenes, progressive reveals, choices, and feedback so learners could notice how attention, relevance, trust, and reciprocity change an interaction.',
-      decision:'The Storyline experience turns a soft-skill topic into something concrete and practiceable. It grows directly from workforce-preparation concepts I have taught to learners who later moved into healthcare roles.',
-      href:'#request-demo'
+      decision:'The Storyline experience turns a soft-skill topic into something concrete and practiceable. It grows directly from workforce-preparation concepts I have taught to learners who later moved into healthcare roles.'
     },
     {
       title:'RN Interview Preparation · Part A',
       problem:'An independent Farsi-speaking nursing client had strong professional experience, but interview questions were difficult to interpret in English and her answers did not always reveal the strength of what she actually knew.',
       thinking:'I diagnosed two separate problems: understanding the interviewer’s intent and expressing a professional story clearly under pressure. I designed bilingual support, question-intent decoding, answer structure, targeted vocabulary, and realistic rehearsal around those two needs.',
       decision:'Part A of the project focused on building the reasoning and language behind stronger interview answers. The client used the experience in her preparation and successfully landed the job.',
-      href:'#request-demo',
       part:'Independent client project · Part A shown'
     },
     {
       title:'CBCS Interactive Platform',
       problem:'Certification learners had to retain small distinctions, understand the rationale behind an answer, and retrieve that reasoning quickly enough to perform under timed exam conditions.',
       thinking:'I separated learning from performance. Learners first encounter the concept and rationale, then use flashcards and checks to strengthen retrieval, and finally move into timed questions so accuracy and speed develop together.',
-      decision:'The platform creates a deliberate loop between concept learning, rationales, timed practice, performance feedback, and reflection so weak areas become visible and can be revisited instead of guessed at.',
-      href:'#request-demo'
+      decision:'The platform creates a deliberate loop between concept learning, rationales, timed practice, performance feedback, and reflection so weak areas become visible and can be revisited instead of guessed at.'
     },
     {
       title:'Billing, Coding & Insurance',
       problem:'Learners often recognized individual terms—deductible, coinsurance, authorization, rejection, denial—but did not understand how those rules interact across an actual revenue-cycle workflow.',
       thinking:'I organized the learning around decisions and consequences rather than around a glossary. A rule appears where a biller would need it, and learners have to use it to decide what happens next.',
-      decision:'The experience connects insurance logic, claim and form practice, payer responses, and corrective action into one applied system so learners understand not only the term, but why it matters in the workflow.',
-      href:'#request-demo'
+      decision:'The experience connects insurance logic, claim and form practice, payer responses, and corrective action into one applied system so learners understand not only the term, but why it matters in the workflow.'
     }
   ];
   const buttons=[...document.querySelectorAll('.projectCaseNavBtn')];
@@ -4956,17 +4903,8 @@ document.querySelectorAll('[data-open-step]').forEach(gate=>{
     if(i<0||i>=data.length)return;
     selected=i;
     const d=data[i];
-    title.textContent=d.title;problem.textContent=d.problem;thinking.textContent=d.thinking;decision.textContent=d.decision;open.href=d.href;
-    open.textContent=d.external?'Open Training Lab ↗':'Request full demo ↗';
-    if(d.external){
-      open.target='_blank';
-      open.rel='noopener';
-      open.removeAttribute('data-protected-demo');
-    }else{
-      open.removeAttribute('target');
-      open.removeAttribute('rel');
-      open.dataset.protectedDemo='true';
-    }
+    title.textContent=d.title;problem.textContent=d.problem;thinking.textContent=d.thinking;decision.textContent=d.decision;open.href=cards[i].href;
+    open.textContent=d.sample?'Open Training Lab ↗':'Open project ↗';
     const labels=d.labels||DEFAULT_LABELS;
     labelEls.forEach((el,n)=>{if(el)el.textContent=labels[n];});
     card?.querySelector('.projectPartBadge')?.remove();
